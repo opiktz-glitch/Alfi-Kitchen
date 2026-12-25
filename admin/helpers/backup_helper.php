@@ -179,6 +179,8 @@ const ALLOWED_BACKUP_TABLES = [
     'hpp_recipes',
     'hpp_recipe_lines',
     'hpp_recipe_costs',
+    'site_visit_stats',
+    'site_visit_uniques',
 ];
 
 /**
