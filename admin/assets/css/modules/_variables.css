@@ -35,8 +35,9 @@ body {
 /* Preview gambar */
 .preview-img,
 .thumb-preview {
-  width: 80px;
-  height: 80px;
+  width: 180px;
+  max-width: 100%;
+  height: 180px;
   object-fit: cover;
   border-radius: 12px;
   border: 2px solid var(--line);

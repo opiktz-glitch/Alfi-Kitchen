@@ -3,7 +3,7 @@
    Arsitektur Modular: Aturan styling dibagi ke modul terstruktur di modules/ (v2026.11.25)
    ========================================================================== */
 
-@import 'modules/_variables.css?v=20261225';
+@import 'modules/_variables.css?v=20261225b';
 @import 'modules/_components.css';
 @import 'modules/_modals.css';
 @import 'modules/_navigation.css?v=20261225';
