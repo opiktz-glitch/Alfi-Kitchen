@@ -56,15 +56,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['hero_image'])) {
         $messageClass = 'alert alert-success';
     }
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['change_password'])) {
-    $new_password = $_POST['new_password'];
-    $hashed = password_hash($new_password, PASSWORD_DEFAULT);
-    
-    $stmt = $pdo->prepare("UPDATE users SET password = ? WHERE username = 'admin'");
-    if ($stmt->execute([$hashed])) {
-        log_admin_action('CHANGE_ADMIN_PASSWORD', 'password_updated=true');
-        $message = "Password berhasil diubah! Gunakan password baru ini untuk login berikutnya.";
+    $current_password = is_string($_POST['current_password'] ?? null) ? $_POST['current_password'] : '';
+    $new_password = is_string($_POST['new_password'] ?? null) ? $_POST['new_password'] : '';
+    $confirm_password = is_string($_POST['confirm_password'] ?? null) ? $_POST['confirm_password'] : '';
+    $adminUsername = (string) ($_SESSION['admin_username'] ?? 'admin');
+
+    $userStmt = $pdo->prepare("SELECT id, password FROM users WHERE username = ? LIMIT 1");
+    $userStmt->execute([$adminUsername]);
+    $adminRow = $userStmt->fetch();
+
+    if (!$adminRow || !password_verify($current_password, (string) $adminRow['password'])) {
+        $message = "Password saat ini tidak sesuai.";
+        $messageClass = 'alert alert-error';
+    } elseif (strlen($new_password) < 8) {
+        $message = "Password baru minimal 8 karakter.";
+        $messageClass = 'alert alert-error';
+    } elseif ($new_password !== $confirm_password) {
+        $message = "Konfirmasi password baru tidak cocok.";
+        $messageClass = 'alert alert-error';
     } else {
-        $message = "Terjadi kesalahan saat mengubah password.";
+        $hashed = password_hash($new_password, PASSWORD_DEFAULT);
+        $stmt = $pdo->prepare("UPDATE users SET password = ? WHERE id = ?");
+        if ($stmt->execute([$hashed, (int) $adminRow['id']])) {
+            session_regenerate_id(true);
+            log_admin_action('CHANGE_ADMIN_PASSWORD', 'password_updated=true');
+            $message = "Password berhasil diubah! Gunakan password baru ini untuk login berikutnya.";
+            $messageClass = 'alert alert-success';
+        } else {
+            $message = "Terjadi kesalahan saat mengubah password.";
+            $messageClass = 'alert alert-error';
+        }
     }
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_home_content'])) {
     $home_title = trim(is_string($_POST['home_title'] ?? null) ? $_POST['home_title'] : '');
@@ -737,11 +758,16 @@ if (isset($_GET['tab'])) {
                         </div>
                         <form action="" method="post" data-submit-lock id="change-password-form">
                             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(generate_csrf_token()) ?>">
-                            
+
                             <div class="form-group">
-                                <label for="new-password-input">Password Baru <span class="field-info-tip" tabindex="0" data-tip="Minimal 6 karakter. Disarankan kombinasi huruf besar, kecil, dan angka." title="Minimal 6 karakter. Disarankan kombinasi huruf besar, kecil, dan angka." aria-label="Minimal 6 karakter. Disarankan kombinasi huruf besar, kecil, dan angka."><?= admin_icon('info') ?></span></label>
+                                <label for="current-password-input">Password Saat Ini</label>
+                                <input type="password" id="current-password-input" name="current_password" required class="form-control" autocomplete="current-password">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="new-password-input">Password Baru <span class="field-info-tip" tabindex="0" data-tip="Minimal 8 karakter. Disarankan kombinasi huruf besar, kecil, dan angka." title="Minimal 8 karakter. Disarankan kombinasi huruf besar, kecil, dan angka." aria-label="Minimal 8 karakter. Disarankan kombinasi huruf besar, kecil, dan angka."><?= admin_icon('info') ?></span></label>
                                 <div class="password-input-wrapper">
-                                    <input type="password" id="new-password-input" name="new_password" required minlength="6" class="form-control" autocomplete="new-password">
+                                    <input type="password" id="new-password-input" name="new_password" required minlength="8" class="form-control" autocomplete="new-password">
                                     <button type="button" class="btn-toggle-password" id="btn-toggle-pwd" aria-label="Tampilkan atau sembunyikan password" title="Lihat password">
                                         👁️
                                     </button>
@@ -756,7 +782,7 @@ if (isset($_GET['tab'])) {
 
                             <div class="form-group">
                                 <label for="confirm-password-input">Konfirmasi Password Baru</label>
-                                <input type="password" id="confirm-password-input" class="form-control" autocomplete="new-password">
+                                <input type="password" id="confirm-password-input" name="confirm_password" required minlength="8" class="form-control" autocomplete="new-password">
                                 <small id="pwd-match-hint" class="settings-hint"></small>
                             </div>
 
