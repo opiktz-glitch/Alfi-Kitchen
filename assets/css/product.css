@@ -5,6 +5,32 @@
   padding: 10px 6vw 40px;
 }
 
+.product-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.product-breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.product-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.product-breadcrumb span[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 600;
+}
+
 .product-page-title {
   margin: 0 0 30px;
   color: var(--fg);

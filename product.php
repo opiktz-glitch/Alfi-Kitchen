@@ -143,7 +143,12 @@ include 'header.php';
 </a>
 
 <main class="product-page">
-  
+  <nav class="product-breadcrumb" aria-label="Breadcrumb">
+    <a href="index.php">Beranda</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page"><?= htmlspecialchars($main_product['name'], ENT_QUOTES, 'UTF-8') ?></span>
+  </nav>
+
   <!-- Judul dari halaman utama -->
   <h1 class="product-page-title">
       <?= htmlspecialchars($main_product['name']) ?>

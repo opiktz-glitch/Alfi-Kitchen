@@ -29,9 +29,10 @@ $homeDescription = $homeSettings['home_description'] ?? 'Puding lembut berlapis 
 
 // SEO: structured data bisnis (JSON-LD)
 require_once __DIR__ . '/includes/seo_helpers.php';
-$waStmt = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'whatsapp_number'");
-$waStmt->execute();
-$waDigits = preg_replace('/\D+/', '', (string) ($waStmt->fetchColumn() ?: ''));
+$seoSettings = $pdo->query(
+	"SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('whatsapp_number', 'footer_address', 'footer_maps', 'footer_instagram', 'footer_facebook', 'footer_tiktok')"
+)->fetchAll(PDO::FETCH_KEY_PAIR);
+$waDigits = preg_replace('/\D+/', '', (string) ($seoSettings['whatsapp_number'] ?? ''));
 $heroWaUrl = $waDigits !== '' ? whatsapp_url($waDigits, 'Halo Alfi Kitchen, saya ingin memesan produk Anda.') : '#menu';
 
 $jsonLd = [
@@ -46,6 +47,27 @@ $jsonLd = [
 ];
 if ($waDigits !== '') {
 	$jsonLd['telephone'] = '+' . $waDigits;
+}
+$storeAddress = trim((string) ($seoSettings['footer_address'] ?? ''));
+if ($storeAddress !== '') {
+	$jsonLd['address'] = [
+		'@type' => 'PostalAddress',
+		'streetAddress' => $storeAddress,
+		'addressCountry' => 'ID',
+	];
+	$jsonLd['areaServed'] = $storeAddress;
+}
+$mapsUrl = trim((string) ($seoSettings['footer_maps'] ?? ''));
+if ($mapsUrl !== '') {
+	$jsonLd['hasMap'] = $mapsUrl;
+}
+$sameAs = array_values(array_filter([
+	trim((string) ($seoSettings['footer_instagram'] ?? '')),
+	trim((string) ($seoSettings['footer_facebook'] ?? '')),
+	trim((string) ($seoSettings['footer_tiktok'] ?? '')),
+], static fn(string $url): bool => $url !== ''));
+if (!empty($sameAs)) {
+	$jsonLd['sameAs'] = $sameAs;
 }
 
 require_once __DIR__ . '/includes/visit_tracker.php';
