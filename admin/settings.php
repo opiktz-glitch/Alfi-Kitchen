@@ -1013,6 +1013,60 @@ if (isset($_GET['tab'])) {
             });
         }
         if (confirmPwd) confirmPwd.addEventListener('input', checkMatch);
+
+        document.querySelectorAll('a[data-download-status]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                if (typeof window.fetch !== 'function' || typeof window.URL === 'undefined' || !URL.createObjectURL) {
+                    return;
+                }
+                e.preventDefault();
+                if (link.dataset.downloading === '1') return;
+
+                var labelSpan = link.querySelector('span');
+                var originalLabel = labelSpan ? labelSpan.textContent : link.textContent;
+                var loadingLabel = link.getAttribute('data-loading-label') || 'Menyiapkan unduhan...';
+
+                link.dataset.downloading = '1';
+                link.setAttribute('aria-busy', 'true');
+                if (labelSpan) labelSpan.textContent = loadingLabel;
+
+                fetch(link.href, { credentials: 'same-origin' })
+                    .then(function(res) {
+                        var ct = (res.headers.get('Content-Type') || '').toLowerCase();
+                        if (!res.ok || res.redirected || ct.indexOf('text/html') !== -1) {
+                            window.location.href = res.url || link.href;
+                            return null;
+                        }
+                        var disp = res.headers.get('Content-Disposition') || '';
+                        var match = disp.match(/filename\*?=(?:UTF-8'')?"?([^";\r\n]+)"?/i);
+                        var fallbackName = link.href.indexOf('export_images') !== -1 ? 'alfi_kitchen_images.zip' : 'alfi_kitchen_backup.sql';
+                        var filename = match && match[1] ? decodeURIComponent(match[1].trim()) : fallbackName;
+                        return res.blob().then(function(blob) {
+                            return { blob: blob, filename: filename };
+                        });
+                    })
+                    .then(function(payload) {
+                        if (!payload) return;
+                        var blobUrl = URL.createObjectURL(payload.blob);
+                        var tempLink = document.createElement('a');
+                        tempLink.href = blobUrl;
+                        tempLink.download = payload.filename;
+                        tempLink.style.display = 'none';
+                        document.body.appendChild(tempLink);
+                        tempLink.click();
+                        document.body.removeChild(tempLink);
+                        setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 10000);
+                    })
+                    .catch(function() {
+                        window.location.href = link.href;
+                    })
+                    .finally(function() {
+                        delete link.dataset.downloading;
+                        link.removeAttribute('aria-busy');
+                        if (labelSpan) labelSpan.textContent = originalLabel;
+                    });
+            });
+        });
     });
     </script>
 </body>
