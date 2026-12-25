@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 require_once __DIR__ . '/hpp_calc.php';
 
 if (!function_exists('hpp_validate_ingredient_input')) {

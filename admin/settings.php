@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require 'auth_check.php';
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/upload_helper.php';
@@ -167,7 +167,7 @@ $current_footer = [
     'maps' => $footer_info['footer_maps'] ?? '',
 ];
 $current_home_title = $home_content['home_title'] ?? "Selamat Datang di\nAlfi Kitchen";
-$current_home_description = $home_content['home_description'] ?? 'Puding lembut berlapis buah, Dessert sehat dalam kemasan praktis, dan Salad buah bersaus creamy — semua dibuat rumahan dari bahan pilihan, siap menemani hari-harimu.';
+$current_home_description = $home_content['home_description'] ?? 'Puding lembut berlapis buah, Dessert sehat dalam kemasan praktis, dan Salad buah bersaus creamy â€” semua dibuat rumahan dari bahan pilihan, siap menemani hari-harimu.';
 
 $hero_images = $pdo->query("SELECT * FROM hero_images ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 
@@ -262,7 +262,7 @@ if (isset($_GET['tab'])) {
                         <!-- Live WhatsApp Simulator & Test Link -->
                         <div class="simulator-wrapper simulator-wrapper-spaced">
                             <div class="simulator-header">
-                                <span>📱 Simulasi Tombol WhatsApp di Website</span>
+                                <span>ðŸ“± Simulasi Tombol WhatsApp di Website</span>
                                 <small>Live Preview</small>
                             </div>
                             <div class="wa-simulator-card">
@@ -282,7 +282,7 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan WhatsApp -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>💡 Panduan WhatsApp Ideal:</span>
+                                <span>ðŸ’¡ Panduan WhatsApp Ideal:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Awalan 62</strong>: Gunakan <code>628...</code> agar tautan otomatis berfungsi di semua perangkat.</li>
@@ -306,7 +306,7 @@ if (isset($_GET['tab'])) {
                             <div class="form-group"><label for="footer-tt-input">TikTok URL <span class="field-info-tip" tabindex="0" data-tip="Masukkan tautan profil lengkap diawali https://tiktok.com/@..." title="Masukkan tautan profil lengkap diawali https://tiktok.com/@..." aria-label="Masukkan tautan profil lengkap diawali https://tiktok.com/@..."><?= admin_icon('info') ?></span></label><input type="text" id="footer-tt-input" name="footer_tiktok" value="<?= htmlspecialchars($current_footer['tiktok']) ?>" class="form-control"></div>
 
                             <div class="settings-group-title"><span>Operasional &amp; Lokasi</span></div>
-                            <div class="form-group"><label for="footer-hours-input">Jam Operasional <span class="field-info-tip" tabindex="0" data-tip="Contoh: Senin–Sabtu 09:00–17:00" title="Contoh: Senin–Sabtu 09:00–17:00" aria-label="Contoh: Senin–Sabtu 09:00–17:00"><?= admin_icon('info') ?></span></label><input type="text" id="footer-hours-input" name="footer_hours" value="<?= htmlspecialchars($current_footer['hours']) ?>" class="form-control"></div>
+                            <div class="form-group"><label for="footer-hours-input">Jam Operasional <span class="field-info-tip" tabindex="0" data-tip="Contoh: Seninâ€“Sabtu 09:00â€“17:00" title="Contoh: Seninâ€“Sabtu 09:00â€“17:00" aria-label="Contoh: Seninâ€“Sabtu 09:00â€“17:00"><?= admin_icon('info') ?></span></label><input type="text" id="footer-hours-input" name="footer_hours" value="<?= htmlspecialchars($current_footer['hours']) ?>" class="form-control"></div>
                             <div class="form-group"><label for="footer-addr-input">Alamat Toko</label><textarea id="footer-addr-input" name="footer_address" rows="2" class="form-control"><?= htmlspecialchars($current_footer['address']) ?></textarea></div>
                             <div class="form-group"><label for="footer-email-input">Email</label><input type="email" id="footer-email-input" name="footer_email" value="<?= htmlspecialchars($current_footer['email']) ?>" class="form-control"></div>
                             <div class="form-group"><label for="footer-maps-input">Link Google Maps <span class="field-info-tip" tabindex="0" data-tip="Tempel tautan lokasi dari Google Maps (https://maps.google.com/...)" title="Tempel tautan lokasi dari Google Maps (https://maps.google.com/...)" aria-label="Tempel tautan lokasi dari Google Maps"><?= admin_icon('info') ?></span></label><input type="text" id="footer-maps-input" name="footer_maps" value="<?= htmlspecialchars($current_footer['maps']) ?>" class="form-control"></div>
@@ -317,7 +317,7 @@ if (isset($_GET['tab'])) {
                         <!-- Live Footer Preview Bar -->
                         <div class="simulator-wrapper simulator-wrapper-spaced">
                             <div class="simulator-header">
-                                <span>🖥️ Pratinjau Footer Website</span>
+                                <span>ðŸ–¥ï¸ Pratinjau Footer Website</span>
                                 <small>Live Preview</small>
                             </div>
                             <div class="footer-simulator-card">
@@ -381,11 +381,11 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan Spesifikasi Banner -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>💡 Panduan Banner Ideal:</span>
+                                <span>ðŸ’¡ Panduan Banner Ideal:</span>
                             </div>
                             <ul class="slider-spec-list">
-                                <li><strong>Rasio 1:1 (Persegi) atau 4:3</strong>: Cocok untuk frame slider beranda desktop (~492 × 480 px) maupun mobile (4:3).</li>
-                                <li><strong>Resolusi Rekomendasi</strong>: Minimal 1000 × 1000 px (1:1) atau 1200 × 900 px (4:3).</li>
+                                <li><strong>Rasio 1:1 (Persegi) atau 4:3</strong>: Cocok untuk frame slider beranda desktop (~492 Ã— 480 px) maupun mobile (4:3).</li>
+                                <li><strong>Resolusi Rekomendasi</strong>: Minimal 1000 Ã— 1000 px (1:1) atau 1200 Ã— 900 px (4:3).</li>
                                 <li><strong>Area Aman (Safe-Zone)</strong>: Pusatkan objek &amp; teks utama di tengah; hindari sudut kiri atas (logo) dan kiri bawah (badge <em>Always Fresh</em>).</li>
                             </ul>
                         </div>
@@ -414,7 +414,7 @@ if (isset($_GET['tab'])) {
                                         <div class="hero-banner-media">
                                             <img src="../<?= htmlspecialchars($h['image']) ?>" class="thumb-hero" alt="Slide <?= $index + 1 ?>" loading="lazy">
                                             <span class="hero-slide-badge">
-                                                <?= $index === 0 ? '★ Slide #1 (Utama)' : 'Slide #' . ($index + 1) ?>
+                                                <?= $index === 0 ? 'â˜… Slide #1 (Utama)' : 'Slide #' . ($index + 1) ?>
                                             </span>
                                         </div>
                                         <div class="hero-banner-footer">
@@ -461,7 +461,7 @@ if (isset($_GET['tab'])) {
                                     <img src="../uploads/logo.png?v=<?= filemtime($logoFile) ?>" alt="Logo Saat Ini">
                                 </div>
                                 <div class="logo-active-info">
-                                    <span class="logo-active-badge">✓ Logo Aktif</span>
+                                    <span class="logo-active-badge">âœ“ Logo Aktif</span>
                                     <span class="logo-active-meta">Format: PNG murni (logo.png)</span>
                                 </div>
                             </div>
@@ -503,11 +503,11 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan Spesifikasi Logo -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>💡 Panduan Logo Ideal:</span>
+                                <span>ðŸ’¡ Panduan Logo Ideal:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Format Wajib</strong>: Khusus file gambar PNG murni (disimpan sebagai <code>logo.png</code>).</li>
-                                <li><strong>Rasio 1:1</strong>: Bentuk persegi atau lingkaran (rekomendasi minimal 512 × 512 px).</li>
+                                <li><strong>Rasio 1:1</strong>: Bentuk persegi atau lingkaran (rekomendasi minimal 512 Ã— 512 px).</li>
                                 <li><strong>Transparansi</strong>: Gunakan latar belakang transparan agar menyatu indah dengan warna latar beranda.</li>
                             </ul>
                         </div>
@@ -528,7 +528,7 @@ if (isset($_GET['tab'])) {
                                 <textarea id="home-title-input" name="home_title" rows="2" maxlength="160" required><?= htmlspecialchars($current_home_title, ENT_QUOTES, 'UTF-8') ?></textarea>
                                 <div class="field-meta">
                                     <span id="title-counter" class="char-counter">0 / 160</span>
-                                    <small class="settings-hint">Ideal 30–60 karakter untuk judul menarik</small>
+                                    <small class="settings-hint">Ideal 30â€“60 karakter untuk judul menarik</small>
                                 </div>
                             </div>
 
@@ -537,7 +537,7 @@ if (isset($_GET['tab'])) {
                                 <textarea id="home-desc-input" name="home_description" rows="5" maxlength="1200" required><?= htmlspecialchars($current_home_description, ENT_QUOTES, 'UTF-8') ?></textarea>
                                 <div class="field-meta">
                                     <span id="desc-counter" class="char-counter">0 / 1200</span>
-                                    <small class="settings-hint">Ideal 150–300 karakter untuk narasi pembuka</small>
+                                    <small class="settings-hint">Ideal 150â€“300 karakter untuk narasi pembuka</small>
                                 </div>
                             </div>
 
@@ -551,7 +551,7 @@ if (isset($_GET['tab'])) {
                         <!-- Homepage Mini Simulator (Realtime Live Preview) -->
                         <div class="simulator-wrapper">
                             <div class="simulator-header">
-                                <span>📱 Simulasi Tampilan di Beranda (Live Preview)</span>
+                                <span>ðŸ“± Simulasi Tampilan di Beranda (Live Preview)</span>
                                 <small>Teks ter-update seketika saat Anda mengetik</small>
                             </div>
                             <div class="home-simulator-card" aria-live="polite">
@@ -650,7 +650,7 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan Backup -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>💡 Panduan Backup Aman:</span>
+                                <span>ðŸ’¡ Panduan Backup Aman:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Rutin Cadangkan</strong>: Unduh backup minimal sekali seminggu atau sebelum memperbarui resep masakan.</li>
@@ -769,7 +769,7 @@ if (isset($_GET['tab'])) {
                                 <div class="password-input-wrapper">
                                     <input type="password" id="new-password-input" name="new_password" required minlength="8" class="form-control" autocomplete="new-password">
                                     <button type="button" class="btn-toggle-password" id="btn-toggle-pwd" aria-label="Tampilkan atau sembunyikan password" title="Lihat password">
-                                        👁️
+                                        ðŸ‘ï¸
                                     </button>
                                 </div>
                                 <div class="pwd-strength-container" id="pwd-strength-box" hidden>
@@ -793,7 +793,7 @@ if (isset($_GET['tab'])) {
 
                         <div class="slider-spec-guide spec-guide-spaced">
                             <div class="slider-spec-title">
-                                <span>💡 Tips Kata Sandi yang Kuat:</span>
+                                <span>ðŸ’¡ Tips Kata Sandi yang Kuat:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Minimal 6 Karakter</strong>: Disarankan kombinasi huruf besar, kecil, dan angka.</li>
@@ -854,246 +854,6 @@ if (isset($_GET['tab'])) {
     </div>
         </div>
     </div>
-    <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        var tabBtns = document.querySelectorAll('.settings-tab-btn');
-        var tabPanes = document.querySelectorAll('.settings-tab-pane');
-
-        function switchTab(targetId) {
-            tabBtns.forEach(function (btn) {
-                var isTarget = btn.getAttribute('data-tab') === targetId;
-                btn.classList.toggle('is-active', isTarget);
-                btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
-            });
-            tabPanes.forEach(function (pane) {
-                if (pane.id === targetId) {
-                    pane.removeAttribute('hidden');
-                } else {
-                    pane.setAttribute('hidden', '');
-                }
-            });
-            if (history.replaceState) {
-                history.replaceState(null, '', '#' + targetId);
-            }
-        }
-
-        tabBtns.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                switchTab(btn.getAttribute('data-tab'));
-            });
-        });
-
-        var hash = window.location.hash ? window.location.hash.substring(1) : '';
-        if (hash && document.getElementById(hash)) {
-            switchTab(hash);
-        }
-
-        // Reusable Drag & Drop with Instant Live Preview
-        function initDropzone(dzId, inputId, promptId, prevAreaId, imgId, nameId, resetId, acceptType) {
-            var dz = document.getElementById(dzId), inp = document.getElementById(inputId);
-            var pmt = document.getElementById(promptId), prev = document.getElementById(prevAreaId);
-            var img = document.getElementById(imgId), nm = document.getElementById(nameId), rst = document.getElementById(resetId);
-            if (!dz || !inp) return;
-            function show(file) {
-                if (!file || (acceptType === 'png' ? file.type !== 'image/png' : !file.type.match(/^image\//))) {
-                    if (acceptType === 'png') alert('Format file harus berupa gambar PNG yang valid (.png)');
-                    return;
-                }
-                var r = new FileReader();
-                r.onload = function(e) {
-                    if (img) img.src = e.target.result;
-                    if (nm) nm.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
-                    if (pmt) pmt.hidden = true;
-                    if (prev) prev.hidden = false;
-                };
-                r.readAsDataURL(file);
-            }
-            inp.addEventListener('change', function() { if (this.files && this.files[0]) show(this.files[0]); });
-            ['dragenter', 'dragover'].forEach(function(ev) { dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.add('is-dragover'); }); });
-            ['dragleave', 'drop'].forEach(function(ev) { dz.addEventListener(ev, function(e) { e.preventDefault(); dz.classList.remove('is-dragover'); }); });
-            dz.addEventListener('drop', function(e) { if (e.dataTransfer && e.dataTransfer.files[0]) { inp.files = e.dataTransfer.files; show(e.dataTransfer.files[0]); } });
-            if (rst) rst.addEventListener('click', function(e) { e.preventDefault(); inp.value = ''; if (img) img.src = ''; if (prev) prev.hidden = true; if (pmt) pmt.hidden = false; });
-        }
-        initDropzone('hero-dropzone', 'hero-file-input', 'hero-dropzone-prompt', 'hero-preview-area', 'hero-preview-img', 'hero-preview-filename', 'hero-preview-reset-btn', 'image');
-        initDropzone('logo-dropzone', 'logo-file-input', 'logo-dropzone-prompt', 'logo-preview-area', 'logo-preview-img', 'logo-preview-filename', 'logo-preview-reset-btn', 'png');
-
-        // Live Homepage Simulator & Character Counters
-        var titleInput = document.getElementById('home-title-input');
-        var descInput = document.getElementById('home-desc-input');
-        var titleCounter = document.getElementById('title-counter');
-        var descCounter = document.getElementById('desc-counter');
-        var simTitle = document.getElementById('sim-title');
-        var simDesc = document.getElementById('sim-desc');
-
-        function escapeHtml(text) {
-            var div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML.replace(/\n/g, '<br>');
-        }
-        function updateTitle() {
-            if (!titleInput) return;
-            var val = titleInput.value;
-            if (titleCounter) {
-                titleCounter.textContent = val.length + ' / ' + titleInput.maxLength;
-                titleCounter.classList.toggle('is-warning', val.length > 120);
-                titleCounter.classList.toggle('is-max', val.length >= titleInput.maxLength);
-            }
-            if (simTitle) simTitle.innerHTML = val.trim() ? escapeHtml(val) : '<em>(Judul Sambutan)</em>';
-        }
-        function updateDesc() {
-            if (!descInput) return;
-            var val = descInput.value;
-            if (descCounter) {
-                descCounter.textContent = val.length + ' / ' + descInput.maxLength;
-                descCounter.classList.toggle('is-warning', val.length > 1000);
-                descCounter.classList.toggle('is-max', val.length >= descInput.maxLength);
-            }
-            if (simDesc) simDesc.innerHTML = val.trim() ? escapeHtml(val) : '<em>(Deskripsi Sambutan)</em>';
-        }
-        if (titleInput) { titleInput.addEventListener('input', updateTitle); updateTitle(); }
-        if (descInput) { descInput.addEventListener('input', updateDesc); updateDesc(); }
-
-        // Live WhatsApp & Footer Simulator
-        var waInput = document.getElementById('wa-number-input');
-        var waSimNum = document.getElementById('wa-sim-number');
-        var waTestLink = document.getElementById('wa-sim-test-link');
-        if (waInput) {
-            waInput.addEventListener('input', function() {
-                var num = this.value.replace(/[^0-9]/g, '');
-                if (waSimNum) waSimNum.textContent = num ? num : 'Belum diatur';
-                if (waTestLink) waTestLink.href = 'https://wa.me/' + num;
-            });
-        }
-        var ftHours = document.getElementById('footer-hours-input');
-        var ftAddr = document.getElementById('footer-addr-input');
-        var ftIg = document.getElementById('footer-ig-input');
-        var ftFb = document.getElementById('footer-fb-input');
-        var ftTt = document.getElementById('footer-tt-input');
-        function updateFooterSim() {
-            var sh = document.getElementById('sim-footer-hours'), sa = document.getElementById('sim-footer-addr');
-            if (sh && ftHours) sh.textContent = ftHours.value.trim() || 'Jam Operasional: Belum diisi';
-            if (sa && ftAddr) sa.textContent = ftAddr.value.trim() || 'Alamat toko belum diisi';
-            var bIg = document.getElementById('sim-badge-ig'), bFb = document.getElementById('sim-badge-fb'), bTt = document.getElementById('sim-badge-tt');
-            if (bIg && ftIg) bIg.classList.toggle('is-active', ftIg.value.trim().length > 0);
-            if (bFb && ftFb) bFb.classList.toggle('is-active', ftFb.value.trim().length > 0);
-            if (bTt && ftTt) bTt.classList.toggle('is-active', ftTt.value.trim().length > 0);
-        }
-        [ftHours, ftAddr, ftIg, ftFb, ftTt].forEach(function(el) { if (el) el.addEventListener('input', updateFooterSim); });
-
-        // Password Show/Hide Toggle & Strength Meter
-        var pwdInput = document.getElementById('new-password-input');
-        var pwdToggle = document.getElementById('btn-toggle-pwd');
-        var pwdBox = document.getElementById('pwd-strength-box');
-        var pwdMeter = document.getElementById('pwd-meter');
-        var pwdLabel = document.getElementById('pwd-label');
-        var confirmPwd = document.getElementById('confirm-password-input');
-        var matchHint = document.getElementById('pwd-match-hint');
-
-        if (pwdToggle && pwdInput) {
-            pwdToggle.addEventListener('click', function() {
-                var isPwd = pwdInput.type === 'password';
-                pwdInput.type = isPwd ? 'text' : 'password';
-                if (confirmPwd) confirmPwd.type = pwdInput.type;
-                pwdToggle.textContent = isPwd ? '🔒' : '👁️';
-            });
-        }
-        function checkMatch() {
-            if (!confirmPwd || !pwdInput || !matchHint) return;
-            if (!confirmPwd.value) { matchHint.textContent = ''; return; }
-            if (confirmPwd.value === pwdInput.value) {
-                matchHint.textContent = '✓ Password cocok';
-                matchHint.style.color = '#278347';
-            } else {
-                matchHint.textContent = '⚠ Konfirmasi password belum sama';
-                matchHint.style.color = '#e53e3e';
-            }
-        }
-        if (pwdInput) {
-            pwdInput.addEventListener('input', function() {
-                var val = this.value;
-                if (!val) { if (pwdBox) pwdBox.hidden = true; checkMatch(); return; }
-                if (pwdBox) pwdBox.hidden = false;
-                var score = 0;
-                if (val.length >= 6) score++;
-                if (val.length >= 10) score++;
-                if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
-                if (/[0-9]/.test(val)) score++;
-                if (/[^A-Za-z0-9]/.test(val)) score++;
-                if (pwdMeter && pwdLabel) {
-                    pwdMeter.className = 'pwd-strength-meter';
-                    if (score <= 2) {
-                        pwdMeter.classList.add('is-weak');
-                        pwdLabel.textContent = 'Kekuatan: Lemah';
-                        pwdLabel.style.color = '#e53e3e';
-                    } else if (score <= 3) {
-                        pwdMeter.classList.add('is-medium');
-                        pwdLabel.textContent = 'Kekuatan: Cukup Baik';
-                        pwdLabel.style.color = '#dd6b20';
-                    } else {
-                        pwdMeter.classList.add('is-strong');
-                        pwdLabel.textContent = 'Kekuatan: Sangat Kuat';
-                        pwdLabel.style.color = '#38a169';
-                    }
-                }
-                checkMatch();
-            });
-        }
-        if (confirmPwd) confirmPwd.addEventListener('input', checkMatch);
-
-        document.querySelectorAll('a[data-download-status]').forEach(function(link) {
-            link.addEventListener('click', function(e) {
-                if (typeof window.fetch !== 'function' || typeof window.URL === 'undefined' || !URL.createObjectURL) {
-                    return;
-                }
-                e.preventDefault();
-                if (link.dataset.downloading === '1') return;
-
-                var labelSpan = link.querySelector('span');
-                var originalLabel = labelSpan ? labelSpan.textContent : link.textContent;
-                var loadingLabel = link.getAttribute('data-loading-label') || 'Menyiapkan unduhan...';
-
-                link.dataset.downloading = '1';
-                link.setAttribute('aria-busy', 'true');
-                if (labelSpan) labelSpan.textContent = loadingLabel;
-
-                fetch(link.href, { credentials: 'same-origin' })
-                    .then(function(res) {
-                        var ct = (res.headers.get('Content-Type') || '').toLowerCase();
-                        if (!res.ok || res.redirected || ct.indexOf('text/html') !== -1) {
-                            window.location.href = res.url || link.href;
-                            return null;
-                        }
-                        var disp = res.headers.get('Content-Disposition') || '';
-                        var match = disp.match(/filename\*?=(?:UTF-8'')?"?([^";\r\n]+)"?/i);
-                        var fallbackName = link.href.indexOf('export_images') !== -1 ? 'alfi_kitchen_images.zip' : 'alfi_kitchen_backup.sql';
-                        var filename = match && match[1] ? decodeURIComponent(match[1].trim()) : fallbackName;
-                        return res.blob().then(function(blob) {
-                            return { blob: blob, filename: filename };
-                        });
-                    })
-                    .then(function(payload) {
-                        if (!payload) return;
-                        var blobUrl = URL.createObjectURL(payload.blob);
-                        var tempLink = document.createElement('a');
-                        tempLink.href = blobUrl;
-                        tempLink.download = payload.filename;
-                        tempLink.style.display = 'none';
-                        document.body.appendChild(tempLink);
-                        tempLink.click();
-                        document.body.removeChild(tempLink);
-                        setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 10000);
-                    })
-                    .catch(function() {
-                        window.location.href = link.href;
-                    })
-                    .finally(function() {
-                        delete link.dataset.downloading;
-                        link.removeAttribute('aria-busy');
-                        if (labelSpan) labelSpan.textContent = originalLabel;
-                    });
-            });
-        });
-    });
-    </script>
+    <script src="assets/js/settings.js?v=<?= (int) filemtime(__DIR__ . '/assets/js/settings.js') ?>"></script>
 </body>
 </html>

@@ -330,7 +330,7 @@ if (!function_exists('delete_uploaded_image')) {
             && strpos($target, $uploadDirectory . DIRECTORY_SEPARATOR) === 0
             && is_file($target)
         ) {
-            @unlink($target);
+            unlink($target);
         }
     }
 }

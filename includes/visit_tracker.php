@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * Pencatat & pembaca statistik kunjungan sederhana untuk Alfi Kitchen.
  * Menyimpan rekap harian tanpa menyimpan IP mentah pengunjung.
