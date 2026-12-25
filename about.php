@@ -1,19 +1,47 @@
 <?php
-$pageTitle = 'Tentang Kami | Alfi Kitchen';
-$pageDescription = 'Kenali Alfi Kitchen, pilihan puding, dessert, dan salad buah buatan rumahan dari bahan pilihan untuk menemani hari-hari dan momen istimewa.';
 require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/includes/seo_helpers.php';
 require_once __DIR__ . '/includes/visit_tracker.php';
+
+$pageTitle = 'Tentang Kami | Alfi Kitchen';
+$pageDescription = 'Kenali Alfi Kitchen — Always Fresh. Sajian puding, dessert, salad buah, dan menu rumahan pilihan yang dipesan langsung melalui WhatsApp.';
+$canonicalPath = 'about.php';
+
+// Ambil gambar hero terbaru dari database (fallback ke hero.jpg)
+$heroRow = $pdo->query("SELECT image FROM hero_images ORDER BY id DESC LIMIT 1")->fetch();
+$heroFile = !empty($heroRow['image']) ? (string) $heroRow['image'] : 'hero.jpg';
+$heroImageUrl = 'thumb.php?file=' . urlencode($heroFile) . '&w=1200&q=75';
+$preloadImage = $heroImageUrl;
+$pageImage = $heroFile;
+
+// Ambil kategori produk aktif dari database agar selalu sinkron dengan aplikasi
+$categories = $pdo->query(
+    "SELECT p.id, p.name, p.slug, COUNT(pi.id) AS item_count, MIN(CASE WHEN pi.price > 0 THEN pi.price END) AS min_price "
+    . "FROM products p LEFT JOIN product_items pi ON pi.product_id = p.id "
+    . "GROUP BY p.id ORDER BY p.id ASC"
+)->fetchAll();
+
+// Ambil nomor WhatsApp & alamat dari pengaturan
+$aboutSettings = $pdo->query(
+    "SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('whatsapp_number', 'footer_address')"
+)->fetchAll(PDO::FETCH_KEY_PAIR);
+$waDigits = preg_replace('/\D+/', '', (string) ($aboutSettings['whatsapp_number'] ?? ''));
+$aboutWaUrl = $waDigits !== '' ? whatsapp_url($waDigits, 'Halo Alfi Kitchen, saya ingin bertanya atau memesan menu Anda.') : 'index.php#menu';
+$storeAddress = trim((string) ($aboutSettings['footer_address'] ?? ''));
+
 record_site_visit($pdo, 'about', 'Tentang Kami');
 include 'header.php';
 ?>
 <style>
   .about-nav {
-    width: min(1200px, 88vw);
-    margin: 20px auto 16px;
+    width: min(1120px, 88vw);
+    margin: 0 auto;
+    padding: 22px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 12px 24px;
   }
   .about-brand {
     display: inline-flex;
@@ -22,41 +50,57 @@ include 'header.php';
     color: var(--fg);
     text-decoration: none;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     font-weight: 700;
   }
   .about-brand img {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     border: 2px solid var(--line);
     border-radius: 50%;
     object-fit: cover;
+    display: block;
   }
-  .about-nav-link {
+  .about-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: .94rem;
+    font-weight: 600;
+  }
+  .about-nav-links a {
     color: var(--fg);
-    font-size: .92rem;
-    font-weight: 700;
     text-decoration: none;
   }
-  .about-nav-link:hover { color: var(--accent); }
+  .about-nav-links a:hover,
+  .about-nav-links a.about-nav-cta {
+    color: var(--accent);
+  }
+  .about-nav-links a:focus-visible,
+  .about-offering:focus-visible,
+  .about-cta-actions a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
   .about-hero {
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: center;
-    width: min(1440px, 94vw);
-    min-height: min(66vh, 700px);
-    min-height: min(66svh, 700px);
+    width: min(1120px, 92vw);
+    min-height: min(60vh, 560px);
+    min-height: min(60svh, 560px);
     margin: 0 auto;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 28px;
     background: #4a3728;
+    box-shadow: 0 20px 48px rgba(59, 42, 30, 0.14);
   }
   .about-hero::after {
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: rgba(42, 29, 20, .48);
+    background: linear-gradient(95deg, rgba(38, 24, 15, .74) 0%, rgba(38, 24, 15, .44) 60%, rgba(38, 24, 15, .28) 100%);
     content: '';
   }
   .about-hero-image {
@@ -69,46 +113,50 @@ include 'header.php';
     object-position: center 55%;
   }
   .about-hero-copy {
-    width: min(780px, 100%);
-    padding: clamp(32px, 8vw, 96px);
+    width: min(700px, 100%);
+    padding: clamp(32px, 7vw, 80px);
     color: #fff;
   }
-  .about-eyebrow {
-    margin: 0 0 18px;
+  .about-slogan {
+    margin: 0 0 14px;
     color: #ffe0bd;
-    font-size: .8rem;
-    font-weight: 800;
-    letter-spacing: 0;
-    text-transform: uppercase;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    font-weight: 600;
   }
   .about-hero h1 {
-    max-width: 12ch;
-    margin: 0 0 20px;
-    font-size: 3.4rem;
-    line-height: 1.04;
+    max-width: 13ch;
+    margin: 0 0 18px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+    line-height: 1.08;
   }
   .about-hero-copy > p:last-child {
-    max-width: 52ch;
+    max-width: 50ch;
     margin: 0;
     color: rgba(255, 255, 255, .92);
-    font-size: 1.08rem;
-    line-height: 1.75;
+    font-size: 1.05rem;
+    line-height: 1.7;
   }
   .about-content {
-    width: min(1100px, 88vw);
+    width: min(1120px, 88vw);
     margin: 0 auto;
   }
   .about-story {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
-    gap: 56px;
+    gap: 48px;
     align-items: start;
-    padding: 76px 0 68px;
+    padding: 68px 0 60px;
   }
-  .about-story h2, .about-menu h2 {
-    margin: 0 0 18px;
-    font-size: 2rem;
+  .about-story h2,
+  .about-menu h2 {
+    margin: 0 0 16px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.65rem, 3vw, 2rem);
     line-height: 1.2;
+    color: var(--fg);
   }
   .about-story p {
     max-width: 62ch;
@@ -127,123 +175,180 @@ include 'header.php';
     color: var(--fg);
     font-size: 1.05rem;
   }
+  .about-note-address {
+    margin-top: 12px !important;
+    font-size: .92rem !important;
+    color: var(--fg) !important;
+    font-weight: 600;
+  }
   .about-menu {
-    padding: 0 0 72px;
+    padding: 0 0 64px;
   }
   .about-menu-intro {
-    margin: 0 0 26px;
+    margin: 0 0 24px;
     color: var(--muted);
     line-height: 1.7;
   }
   .about-offerings {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
   .about-offering {
-    padding: 24px 20px 26px 0;
+    display: block;
+    padding: 24px 20px;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.2s ease;
   }
-  .about-offering + .about-offering {
-    padding-left: 20px;
-    border-left: 1px solid var(--line);
+  .about-offering:hover {
+    background: rgba(255, 255, 255, 0.65);
   }
   .about-offering h3 {
     margin: 0 0 8px;
     color: var(--fg);
-    font-size: 1.1rem;
+    font-size: 1.12rem;
+    font-weight: 700;
   }
   .about-offering p {
     margin: 0;
     color: var(--muted);
-    font-size: .95rem;
-    line-height: 1.65;
+    font-size: .94rem;
+    line-height: 1.6;
   }
   .about-cta {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    padding: 28px 0 60px;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px 0 64px;
     border-top: 1px solid var(--line);
   }
-  .about-cta p { margin: 0; color: var(--muted); }
-  .about-cta a {
-    flex: 0 0 auto;
-    padding: 12px 20px;
-    border-radius: 6px;
-    background: var(--accent);
-    color: #fff;
+  .about-cta p {
+    margin: 0;
+    color: var(--fg);
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .about-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .about-cta-primary,
+  .about-cta-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 999px;
     font-weight: 700;
+    font-size: .94rem;
     text-decoration: none;
   }
-  .about-cta a:hover { background: #d78249; }
+  .about-cta-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .about-cta-primary:hover {
+    background: #9c4314;
+  }
+  .about-cta-outline {
+    background: transparent;
+    color: var(--fg);
+    border: 1.5px solid #d5c1a9;
+  }
+  .about-cta-outline:hover {
+    border-color: var(--fg);
+  }
   @media (max-width: 720px) {
-    .about-hero { width: 100%; min-height: 560px; min-height: 70svh; border-radius: 0; }
-    .about-hero h1 { font-size: 2.6rem; }
+    .about-nav { padding: 16px 0; }
+    .about-nav-links { gap: 16px; font-size: .88rem; }
+    .about-hero { width: 100%; min-height: 460px; min-height: 62svh; border-radius: 0; }
     .about-content { width: min(calc(100% - 40px), 560px); }
-    .about-story { grid-template-columns: 1fr; gap: 28px; padding: 52px 0; }
-    .about-offerings { grid-template-columns: 1fr; }
-    .about-offering, .about-offering + .about-offering { padding: 20px 0; border-left: 0; }
-    .about-offering + .about-offering { border-top: 1px solid var(--line); }
-    .about-menu { padding-bottom: 48px; }
+    .about-story { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
+    .about-offering { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .about-offering:last-child { border-bottom: 0; }
+    .about-menu { padding-bottom: 44px; }
     .about-cta { align-items: flex-start; flex-direction: column; padding-bottom: 44px; }
   }
 </style>
 
 <nav class="about-nav" aria-label="Navigasi halaman Tentang Kami">
   <a class="about-brand" href="index.php">
-    <img src="<?= htmlspecialchars($logo_src, ENT_QUOTES, 'UTF-8') ?>" alt="">
+    <img src="<?= htmlspecialchars($logo_src, ENT_QUOTES, 'UTF-8') ?>" width="44" height="44" alt="">
     <span>Alfi Kitchen</span>
   </a>
-  <a class="about-nav-link" href="index.php#menu">Lihat Menu</a>
+  <div class="about-nav-links">
+    <a href="index.php#menu">Menu</a>
+    <a href="about.php" aria-current="page">Tentang</a>
+    <a href="<?= htmlspecialchars($aboutWaUrl, ENT_QUOTES, 'UTF-8') ?>"<?= $waDigits !== '' ? ' target="_blank" rel="noopener noreferrer"' : '' ?> class="about-nav-cta">Pesan</a>
+  </div>
 </nav>
 
 <main>
   <section class="about-hero" aria-labelledby="about-title">
-    <img class="about-hero-image" src="uploads/hero_6ab8cbbd1b056.jpg" alt="Sajian puding dan dessert Alfi Kitchen">
+    <img class="about-hero-image" src="<?= htmlspecialchars($heroImageUrl, ENT_QUOTES, 'UTF-8') ?>" alt="Sajian buatan rumahan Alfi Kitchen">
     <div class="about-hero-copy">
-      <p class="about-eyebrow">Cerita Alfi Kitchen</p>
+      <p class="about-slogan">Always Fresh</p>
       <h1 id="about-title">Rasa rumahan untuk momen manis</h1>
-      <p>Alfi Kitchen menghadirkan puding, dessert, dan salad buah buatan rumahan dari bahan pilihan, untuk menemani hari-hari dan momen istimewa Anda.</p>
+      <p>Alfi Kitchen menyiapkan sajian manis dan segar buatan rumahan dari bahan pilihan, siap dipesan langsung untuk menemani hari dan acara spesial Anda.</p>
     </div>
   </section>
 
   <div class="about-content">
     <section class="about-story" aria-labelledby="about-story-title">
       <div>
-        <p class="about-eyebrow" style="color: var(--accent);">Tentang Kami</p>
         <h2 id="about-story-title">Dibuat untuk dinikmati bersama</h2>
-        <p>Kami meracik pilihan sajian manis dan segar yang akrab di lidah: puding lembut berlapis buah, dessert dalam kemasan praktis, serta salad buah dengan saus creamy. Setiap pilihan dibuat rumahan menggunakan bahan pilihan.</p>
+        <p>Setiap menu diracik dengan perhatian pada rasa, tekstur, dan kesegaran bahan. Mulai dari camilan keluarga di rumah hingga hantaran untuk momen istimewa, Anda dapat memilih kategori dan varian lalu memesan langsung melalui WhatsApp.</p>
       </div>
       <aside class="about-note">
-        <strong>Manis, segar, dan praktis</strong>
-        <p>Pilih sajian yang paling cocok untuk menemani waktu santai, berbagi dengan keluarga, atau menjadi hadiah kecil untuk orang tersayang.</p>
+        <strong>Pemesanan praktis</strong>
+        <p>Pilih kategori menu yang diinginkan, lihat daftar varian beserta harganya, lalu kirim pesanan langsung ke WhatsApp kami.</p>
+        <?php if ($storeAddress !== ''): ?>
+          <p class="about-note-address"><?= htmlspecialchars($storeAddress, ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
       </aside>
     </section>
 
     <section class="about-menu" aria-labelledby="about-menu-title">
       <h2 id="about-menu-title">Pilihan dari Alfi Kitchen</h2>
-      <p class="about-menu-intro">Temukan sajian yang sesuai dengan selera dan momen Anda.</p>
-      <div class="about-offerings">
-        <article class="about-offering">
-          <h3>Puding</h3>
-          <p>Puding lembut dengan lapisan buah yang menyegarkan.</p>
-        </article>
-        <article class="about-offering">
-          <h3>Dessert</h3>
-          <p>Sajian manis praktis untuk dinikmati kapan saja.</p>
-        </article>
-        <article class="about-offering">
-          <h3>Salad Buah</h3>
-          <p>Potongan buah dengan saus creamy yang pas.</p>
-        </article>
-      </div>
+      <p class="about-menu-intro">Klik kategori di bawah untuk melihat varian menu dan harga selengkapnya.</p>
+      <?php if (empty($categories)): ?>
+        <p class="about-menu-intro">Menu sedang disiapkan. Silakan kembali lagi nanti.</p>
+      <?php else: ?>
+        <div class="about-offerings">
+          <?php foreach ($categories as $cat): ?>
+            <?php
+            $catSlug = ensure_product_slug($pdo, $cat);
+            $itemCount = (int) ($cat['item_count'] ?? 0);
+            $minPrice = (float) ($cat['min_price'] ?? 0);
+            if ($itemCount > 0 && $minPrice > 0) {
+                $catDesc = $itemCount . ' varian, mulai ' . format_rupiah($minPrice, 0);
+            } elseif ($itemCount > 0) {
+                $catDesc = $itemCount . ' varian pilihan';
+            } else {
+                $catDesc = 'Sajian buatan rumahan dari bahan pilihan.';
+            }
+            ?>
+            <a class="about-offering" href="produk/<?= htmlspecialchars($catSlug, ENT_QUOTES, 'UTF-8') ?>">
+              <h3><?= htmlspecialchars($cat['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+              <p><?= htmlspecialchars($catDesc, ENT_QUOTES, 'UTF-8') ?></p>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
     </section>
 
-    <section class="about-cta" aria-label="Jelajahi menu">
-      <p>Sudah menemukan yang ingin dicoba?</p>
-      <a href="index.php#menu">Jelajahi Menu</a>
+    <section class="about-cta" aria-label="Jelajahi menu atau pesan">
+      <p>Sudah menemukan sajian yang ingin dicoba?</p>
+      <div class="about-cta-actions">
+        <a href="<?= htmlspecialchars($aboutWaUrl, ENT_QUOTES, 'UTF-8') ?>"<?= $waDigits !== '' ? ' target="_blank" rel="noopener noreferrer"' : '' ?> class="about-cta-primary">Pesan via WhatsApp</a>
+        <a href="index.php#menu" class="about-cta-outline">Jelajahi Menu</a>
+      </div>
     </section>
   </div>
 </main>
