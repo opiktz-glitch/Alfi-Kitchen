@@ -12,6 +12,9 @@ if (isset($_GET['error']) && $_GET['error'] === 'backup_cooldown') {
     $typeLabel = ($_GET['type'] ?? '') === 'images' ? 'Gambar' : 'Database';
     $message = "Terlalu banyak permintaan backup {$typeLabel}. Harap tunggu {$wait} detik sebelum mengunduh kembali demi menjaga stabilitas server.";
     $messageClass = 'alert alert-error';
+} elseif (isset($_GET['error']) && $_GET['error'] === 'backup_failed') {
+    $message = 'Backup database gagal dibuat. Pastikan tabel database lengkap dan coba lagi beberapa saat lagi.';
+    $messageClass = 'alert alert-error';
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['hero_image'])) {
@@ -151,7 +154,7 @@ $activeTab = 'tab-kontak';
 if (isset($_GET['tab'])) {
     $tabParam = preg_replace('/[^a-z0-9_-]/', '', $_GET['tab']);
     $activeTab = str_starts_with($tabParam, 'tab-') ? $tabParam : 'tab-' . $tabParam;
-} elseif (isset($_GET['error']) && $_GET['error'] === 'backup_cooldown') {
+} elseif (isset($_GET['error']) && in_array($_GET['error'], ['backup_cooldown', 'backup_failed'], true)) {
     $activeTab = 'tab-database';
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_FILES['hero_image']) || isset($_POST['delete_hero_image'])) {
