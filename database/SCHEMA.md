@@ -97,6 +97,12 @@ Migrasi juga mengisi default `hpp_default_costs`, `hpp_margins`, dan `hpp_round_
 
 Penyimpanan resep dilakukan melalui helper server-side: harga bahan master dihitung ulang di PHP untuk baris baru, sedangkan baris resep yang dipertahankan tetap menggunakan snapshot sampai admin meminta pembaruan dari master. Header resep, ringkasan hasil kalkulasi, baris bahan, dan biaya operasional disimpan dalam satu transaksi. Proses simpan resep tidak mengubah `product_items.price`; perubahan harga publik adalah aksi terpisah yang memerlukan persetujuan admin.
 
+## 9. Tabel Statistik Kunjungan (`v07_site_visits.sql`)
+
+Migrasi `v07_site_visits.sql` menambahkan pencatatan kunjungan harian sederhana tanpa menyimpan IP mentah pengunjung:
+- **`site_visit_stats`**: Rekap harian per halaman (`visit_date`, `page_key`, `page_label`, `views_count`, `unique_count`) dengan kunci unik `(visit_date, page_key)`.
+- **`site_visit_uniques`**: Deduplikasi pengunjung unik harian berbasis hash harian (`visit_date`, `page_key`, `visitor_hash`) yang dipangkas otomatis setelah 2 hari.
+
 Editor admin `admin/hpp_edit.php` menyediakan kalkulasi langsung untuk bahan, biaya operasional, HPP per resep/per jar, serta skenario markup. JavaScript hanya memberi pratinjau; server menghitung ulang saat menyimpan. Pembaruan snapshot bahan memerlukan pilihan eksplisit, dan editor tidak menerapkan atau mengubah harga publik.
 
 Daftar resep admin `admin/hpp_recipes.php` menampilkan HPP per jar, harga varian publik yang terhubung, dan status perbedaan harga master terhadap snapshot. Duplikasi menyalin resep, baris bahan, snapshot, dan biaya ke resep baru tanpa menyalin relasi varian. Penghapusan resep menghapus data anak melalui foreign key; harga publik produk yang pernah terhubung tetap tidak berubah.

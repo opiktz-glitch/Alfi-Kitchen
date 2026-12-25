@@ -19,11 +19,12 @@ pembayaran, atau pelacakan pesanan.
 | Lokasi | Tanggung jawab |
 |---|---|
 | `index.php`, `product.php`, `about.php`, `privacy.php`, `terms.php` | Halaman publik, pembacaan katalog, dan halaman informasi. |
-| `header.php`, `footer.php`, `views/home.view.php` | Kerangka HTML, metadata/SEO, presentasi homepage, serta tautan WhatsApp. |
+| `views/header.php`, `views/footer.php`, `views/home.view.php` | Kerangka HTML, metadata/SEO, presentasi homepage, serta tautan WhatsApp. |
+| `assets/img/` | Ikon PWA (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) dan gambar fallback (`hero.jpg`). |
 | `admin/` | Panel pengelolaan produk, varian, gambar hero, pengaturan, log, dan backup. |
 | `admin/auth.php`, `admin/auth_check.php`, `admin/csrf_check.php` | Sesi admin, autentikasi halaman, token CSRF, dan helper log aktivitas. |
 | `admin/upload_helper.php`, `admin/helpers/db_helper.php` | Validasi/penyimpanan gambar, resolusi path uploads, dan operasi gambar bersama. |
-| `includes/` | Koneksi konfigurasi, pemuat environment, migrator database, helper SEO, dan fallback logo. |
+| `includes/` | Koneksi konfigurasi, pemuat environment, migrator database, helper SEO, pelacak kunjungan (`visit_tracker.php`), dan fallback logo. |
 | `database/migrations/` | Skema database berurutan dan migrasi yang dilacak oleh `schema_migrations`. |
 | `uploads/` | Gambar yang diunggah serta cache thumbnail yang dihasilkan. |
 | `tests/` | Tes sintaks, helper, alur admin, keamanan thumbnail/upload, migrasi, SEO, dan log. |
@@ -36,7 +37,7 @@ pembayaran, atau pelacakan pesanan.
 2. Controller mengambil kategori produk, gambar hero, pengaturan homepage, dan
    nomor WhatsApp.
 3. `views/home.view.php` menampilkan konten melalui kerangka bersama
-   `header.php` dan `footer.php`.
+   `views/header.php` dan `views/footer.php`.
 4. Gambar hero dan gambar katalog yang relevan diminta melalui `thumb.php`.
 
 ### Halaman produk
@@ -78,6 +79,7 @@ pembayaran, atau pelacakan pesanan.
 - `settings`: konfigurasi dan konten sederhana dalam pasangan key-value.
 - `login_attempts`: penghitung percobaan login dan masa lockout.
 - `schema_migrations`: versi migrasi yang telah diterapkan.
+- `site_visit_stats` & `site_visit_uniques`: rekap kunjungan harian anonim dan deduplikasi pengunjung unik harian.
 
 Skema rinci ada di [`database/SCHEMA.md`](../database/SCHEMA.md). Migrasi tersedia
 di `database/migrations/` dan dijalankan melalui `database/migrate.php` atau

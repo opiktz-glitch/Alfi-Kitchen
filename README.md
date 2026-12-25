@@ -45,7 +45,7 @@ tersebut, aplikasi membaca environment `.env` jika tersedia.
 
 ## Fitur
 
-- Katalog kategori dan varian produk dengan URL produk berbasis slug.
+- Katalog kategori dan varian produk dengan URL produk berbasis slug serta ringkasan statistik kunjungan harian di dashboard admin.
 - Panel admin untuk mengelola produk, gambar hero, konten homepage, dan nomor
   WhatsApp dengan tata letak responsif *Smart Compact* di layar HP.
 - Kalkulator HPP (Harga Pokok Penjualan) dengan manajemen resep, biaya operasional,

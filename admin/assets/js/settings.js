@@ -1,4 +1,4 @@
-﻿document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
     var tabBtns = document.querySelectorAll('.settings-tab-btn');
     var tabPanes = document.querySelectorAll('.settings-tab-pane');
 
@@ -137,17 +137,17 @@
             var isPwd = pwdInput.type === 'password';
             pwdInput.type = isPwd ? 'text' : 'password';
             if (confirmPwd) confirmPwd.type = pwdInput.type;
-            pwdToggle.textContent = isPwd ? 'ðŸ”’' : 'ðŸ‘ï¸';
+            pwdToggle.textContent = isPwd ? '🔒' : '👁️';
         });
     }
     function checkMatch() {
         if (!confirmPwd || !pwdInput || !matchHint) return;
         if (!confirmPwd.value) { matchHint.textContent = ''; return; }
         if (confirmPwd.value === pwdInput.value) {
-            matchHint.textContent = 'âœ“ Password cocok';
+            matchHint.textContent = '✓ Password cocok';
             matchHint.style.color = '#278347';
         } else {
-            matchHint.textContent = 'âš  Konfirmasi password belum sama';
+            matchHint.textContent = '⚠ Konfirmasi password belum sama';
             matchHint.style.color = '#e53e3e';
         }
     }

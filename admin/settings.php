@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require 'auth_check.php';
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/upload_helper.php';
@@ -167,7 +167,7 @@ $current_footer = [
     'maps' => $footer_info['footer_maps'] ?? '',
 ];
 $current_home_title = $home_content['home_title'] ?? "Selamat Datang di\nAlfi Kitchen";
-$current_home_description = $home_content['home_description'] ?? 'Puding lembut berlapis buah, Dessert sehat dalam kemasan praktis, dan Salad buah bersaus creamy â€” semua dibuat rumahan dari bahan pilihan, siap menemani hari-harimu.';
+$current_home_description = $home_content['home_description'] ?? 'Puding lembut berlapis buah, Dessert manis dalam kemasan praktis, Salad buah bersaus creamy, hingga Wanpaku Sandwich segar — semua dibuat rumahan dari bahan pilihan, siap menemani hari-harimu.';
 
 $hero_images = $pdo->query("SELECT * FROM hero_images ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
 
@@ -262,7 +262,7 @@ if (isset($_GET['tab'])) {
                         <!-- Live WhatsApp Simulator & Test Link -->
                         <div class="simulator-wrapper simulator-wrapper-spaced">
                             <div class="simulator-header">
-                                <span>ðŸ“± Simulasi Tombol WhatsApp di Website</span>
+                                <span>📱 Simulasi Tombol WhatsApp di Website</span>
                                 <small>Live Preview</small>
                             </div>
                             <div class="wa-simulator-card">
@@ -282,7 +282,7 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan WhatsApp -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>ðŸ’¡ Panduan WhatsApp Ideal:</span>
+                                <span>💡 Panduan WhatsApp Ideal:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Awalan 62</strong>: Gunakan <code>628...</code> agar tautan otomatis berfungsi di semua perangkat.</li>
@@ -306,7 +306,7 @@ if (isset($_GET['tab'])) {
                             <div class="form-group"><label for="footer-tt-input">TikTok URL <span class="field-info-tip" tabindex="0" data-tip="Masukkan tautan profil lengkap diawali https://tiktok.com/@..." title="Masukkan tautan profil lengkap diawali https://tiktok.com/@..." aria-label="Masukkan tautan profil lengkap diawali https://tiktok.com/@..."><?= admin_icon('info') ?></span></label><input type="text" id="footer-tt-input" name="footer_tiktok" value="<?= htmlspecialchars($current_footer['tiktok']) ?>" class="form-control"></div>
 
                             <div class="settings-group-title"><span>Operasional &amp; Lokasi</span></div>
-                            <div class="form-group"><label for="footer-hours-input">Jam Operasional <span class="field-info-tip" tabindex="0" data-tip="Contoh: Seninâ€“Sabtu 09:00â€“17:00" title="Contoh: Seninâ€“Sabtu 09:00â€“17:00" aria-label="Contoh: Seninâ€“Sabtu 09:00â€“17:00"><?= admin_icon('info') ?></span></label><input type="text" id="footer-hours-input" name="footer_hours" value="<?= htmlspecialchars($current_footer['hours']) ?>" class="form-control"></div>
+                            <div class="form-group"><label for="footer-hours-input">Jam Operasional <span class="field-info-tip" tabindex="0" data-tip="Contoh: Senin–Sabtu 09:00–17:00" title="Contoh: Senin–Sabtu 09:00–17:00" aria-label="Contoh: Senin–Sabtu 09:00–17:00"><?= admin_icon('info') ?></span></label><input type="text" id="footer-hours-input" name="footer_hours" value="<?= htmlspecialchars($current_footer['hours']) ?>" class="form-control"></div>
                             <div class="form-group"><label for="footer-addr-input">Alamat Toko</label><textarea id="footer-addr-input" name="footer_address" rows="2" class="form-control"><?= htmlspecialchars($current_footer['address']) ?></textarea></div>
                             <div class="form-group"><label for="footer-email-input">Email</label><input type="email" id="footer-email-input" name="footer_email" value="<?= htmlspecialchars($current_footer['email']) ?>" class="form-control"></div>
                             <div class="form-group"><label for="footer-maps-input">Link Google Maps <span class="field-info-tip" tabindex="0" data-tip="Tempel tautan lokasi dari Google Maps (https://maps.google.com/...)" title="Tempel tautan lokasi dari Google Maps (https://maps.google.com/...)" aria-label="Tempel tautan lokasi dari Google Maps"><?= admin_icon('info') ?></span></label><input type="text" id="footer-maps-input" name="footer_maps" value="<?= htmlspecialchars($current_footer['maps']) ?>" class="form-control"></div>
@@ -317,7 +317,7 @@ if (isset($_GET['tab'])) {
                         <!-- Live Footer Preview Bar -->
                         <div class="simulator-wrapper simulator-wrapper-spaced">
                             <div class="simulator-header">
-                                <span>ðŸ–¥ï¸ Pratinjau Footer Website</span>
+                                <span>🖥️ Pratinjau Footer Website</span>
                                 <small>Live Preview</small>
                             </div>
                             <div class="footer-simulator-card">
@@ -381,11 +381,11 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan Spesifikasi Banner -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>ðŸ’¡ Panduan Banner Ideal:</span>
+                                <span>💡 Panduan Banner Ideal:</span>
                             </div>
                             <ul class="slider-spec-list">
-                                <li><strong>Rasio 1:1 (Persegi) atau 4:3</strong>: Cocok untuk frame slider beranda desktop (~492 Ã— 480 px) maupun mobile (4:3).</li>
-                                <li><strong>Resolusi Rekomendasi</strong>: Minimal 1000 Ã— 1000 px (1:1) atau 1200 Ã— 900 px (4:3).</li>
+                                <li><strong>Rasio 1:1 (Persegi) atau 4:3</strong>: Cocok untuk frame slider beranda desktop (~492 × 480 px) maupun mobile (4:3).</li>
+                                <li><strong>Resolusi Rekomendasi</strong>: Minimal 1000 × 1000 px (1:1) atau 1200 × 900 px (4:3).</li>
                                 <li><strong>Area Aman (Safe-Zone)</strong>: Pusatkan objek &amp; teks utama di tengah; hindari sudut kiri atas (logo) dan kiri bawah (badge <em>Always Fresh</em>).</li>
                             </ul>
                         </div>
@@ -414,7 +414,7 @@ if (isset($_GET['tab'])) {
                                         <div class="hero-banner-media">
                                             <img src="../<?= htmlspecialchars($h['image']) ?>" class="thumb-hero" alt="Slide <?= $index + 1 ?>" loading="lazy">
                                             <span class="hero-slide-badge">
-                                                <?= $index === 0 ? 'â˜… Slide #1 (Utama)' : 'Slide #' . ($index + 1) ?>
+                                                <?= $index === 0 ? '★ Slide #1 (Utama)' : 'Slide #' . ($index + 1) ?>
                                             </span>
                                         </div>
                                         <div class="hero-banner-footer">
@@ -461,7 +461,7 @@ if (isset($_GET['tab'])) {
                                     <img src="../uploads/logo.png?v=<?= filemtime($logoFile) ?>" alt="Logo Saat Ini">
                                 </div>
                                 <div class="logo-active-info">
-                                    <span class="logo-active-badge">âœ“ Logo Aktif</span>
+                                    <span class="logo-active-badge">✓ Logo Aktif</span>
                                     <span class="logo-active-meta">Format: PNG murni (logo.png)</span>
                                 </div>
                             </div>
@@ -503,11 +503,11 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan Spesifikasi Logo -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>ðŸ’¡ Panduan Logo Ideal:</span>
+                                <span>💡 Panduan Logo Ideal:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Format Wajib</strong>: Khusus file gambar PNG murni (disimpan sebagai <code>logo.png</code>).</li>
-                                <li><strong>Rasio 1:1</strong>: Bentuk persegi atau lingkaran (rekomendasi minimal 512 Ã— 512 px).</li>
+                                <li><strong>Rasio 1:1</strong>: Bentuk persegi atau lingkaran (rekomendasi minimal 512 × 512 px).</li>
                                 <li><strong>Transparansi</strong>: Gunakan latar belakang transparan agar menyatu indah dengan warna latar beranda.</li>
                             </ul>
                         </div>
@@ -528,7 +528,7 @@ if (isset($_GET['tab'])) {
                                 <textarea id="home-title-input" name="home_title" rows="2" maxlength="160" required><?= htmlspecialchars($current_home_title, ENT_QUOTES, 'UTF-8') ?></textarea>
                                 <div class="field-meta">
                                     <span id="title-counter" class="char-counter">0 / 160</span>
-                                    <small class="settings-hint">Ideal 30â€“60 karakter untuk judul menarik</small>
+                                    <small class="settings-hint">Ideal 30–60 karakter untuk judul menarik</small>
                                 </div>
                             </div>
 
@@ -537,7 +537,7 @@ if (isset($_GET['tab'])) {
                                 <textarea id="home-desc-input" name="home_description" rows="5" maxlength="1200" required><?= htmlspecialchars($current_home_description, ENT_QUOTES, 'UTF-8') ?></textarea>
                                 <div class="field-meta">
                                     <span id="desc-counter" class="char-counter">0 / 1200</span>
-                                    <small class="settings-hint">Ideal 150â€“300 karakter untuk narasi pembuka</small>
+                                    <small class="settings-hint">Ideal 150–300 karakter untuk narasi pembuka</small>
                                 </div>
                             </div>
 
@@ -551,7 +551,7 @@ if (isset($_GET['tab'])) {
                         <!-- Homepage Mini Simulator (Realtime Live Preview) -->
                         <div class="simulator-wrapper">
                             <div class="simulator-header">
-                                <span>ðŸ“± Simulasi Tampilan di Beranda (Live Preview)</span>
+                                <span>📱 Simulasi Tampilan di Beranda (Live Preview)</span>
                                 <small>Teks ter-update seketika saat Anda mengetik</small>
                             </div>
                             <div class="home-simulator-card" aria-live="polite">
@@ -650,7 +650,7 @@ if (isset($_GET['tab'])) {
                         <!-- Box Panduan Backup -->
                         <div class="slider-spec-guide">
                             <div class="slider-spec-title">
-                                <span>ðŸ’¡ Panduan Backup Aman:</span>
+                                <span>💡 Panduan Backup Aman:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Rutin Cadangkan</strong>: Unduh backup minimal sekali seminggu atau sebelum memperbarui resep masakan.</li>
@@ -769,7 +769,7 @@ if (isset($_GET['tab'])) {
                                 <div class="password-input-wrapper">
                                     <input type="password" id="new-password-input" name="new_password" required minlength="8" class="form-control" autocomplete="new-password">
                                     <button type="button" class="btn-toggle-password" id="btn-toggle-pwd" aria-label="Tampilkan atau sembunyikan password" title="Lihat password">
-                                        ðŸ‘ï¸
+                                        👁️
                                     </button>
                                 </div>
                                 <div class="pwd-strength-container" id="pwd-strength-box" hidden>
@@ -793,7 +793,7 @@ if (isset($_GET['tab'])) {
 
                         <div class="slider-spec-guide spec-guide-spaced">
                             <div class="slider-spec-title">
-                                <span>ðŸ’¡ Tips Kata Sandi yang Kuat:</span>
+                                <span>💡 Tips Kata Sandi yang Kuat:</span>
                             </div>
                             <ul class="slider-spec-list">
                                 <li><strong>Minimal 6 Karakter</strong>: Disarankan kombinasi huruf besar, kecil, dan angka.</li>

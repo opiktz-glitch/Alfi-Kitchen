@@ -25,7 +25,7 @@ $homeSettings = $pdo->query(
 	"SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('home_title', 'home_description')"
 )->fetchAll(PDO::FETCH_KEY_PAIR);
 $homeTitle = $homeSettings['home_title'] ?? "Selamat Datang di\nAlfi Kitchen";
-$homeDescription = $homeSettings['home_description'] ?? 'Puding lembut berlapis buah, Dessert sehat dalam kemasan praktis, dan Salad buah bersaus creamy — semua dibuat rumahan dari bahan pilihan, siap menemani hari-harimu.';
+$homeDescription = $homeSettings['home_description'] ?? 'Puding lembut berlapis buah, Dessert manis dalam kemasan praktis, Salad buah bersaus creamy, hingga Wanpaku Sandwich segar — semua dibuat rumahan dari bahan pilihan, siap menemani hari-harimu.';
 
 // SEO: structured data bisnis (JSON-LD)
 require_once __DIR__ . '/includes/seo_helpers.php';

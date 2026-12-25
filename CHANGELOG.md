@@ -4,6 +4,16 @@ Perubahan penting pada Alfi Kitchen dicatat di sini, berdasarkan riwayat commit
 repository. Tanggal menunjukkan tanggal perubahan tercatat di Git; entri ini
 bukan penanda rilis atau versi aplikasi.
 
+## 2026-12-25
+
+### Added & Improved
+- **Statistik Kunjungan Sederhana (`v07_site_visits.sql`, `includes/visit_tracker.php`)**: Rekap kunjungan harian anonim (views & pengunjung unik) untuk beranda, produk, dan tentang kami yang ditampilkan di [admin/dashboard.php](file:///c:/xampp/htdocs/Alfi_Kitchen/admin/dashboard.php).
+- **Kontrol Slider Hero & Tata Letak Beranda ([views/home.view.php](file:///c:/xampp/htdocs/Alfi_Kitchen/views/home.view.php))**: Menambahkan panah navigasi saat hover, klik/tap gambar untuk ganti slide, pencegahan drag gambar native, grid produk rata tengah maksimal 3 per baris, slogan `Always Fresh` di hero & footer, serta harga mulai pada kartu kategori.
+- **Pembaruan Halaman Tentang Kami ([about.php](file:///c:/xampp/htdocs/Alfi_Kitchen/about.php))**: Gambar hero dan daftar kategori beserta harga mulai kini dinamis dari database, selaras dengan identitas beranda.
+- **SEO & Aksesibilitas**: Menambahkan data lokal bisnis (`address`, `areaServed`, `hasMap`, `sameAs`) pada JSON-LD di [index.php](file:///c:/xampp/htdocs/Alfi_Kitchen/index.php), breadcrumb visual di [product.php](file:///c:/xampp/htdocs/Alfi_Kitchen/product.php), serta pembatasan transisi + `prefers-reduced-motion` di [views/header.php](file:///c:/xampp/htdocs/Alfi_Kitchen/views/header.php).
+- **Keamanan & Keandalan Admin**: Validasi password baru di server (verifikasi password saat ini, minimal 8 karakter, konfirmasi password) di [admin/settings.php](file:///c:/xampp/htdocs/Alfi_Kitchen/admin/settings.php), ekstraksi JS ke `admin/assets/js/settings.js`, perbaikan CSS `.preview-img` & `.admin-sidebar`, unduhan backup via `fetch()` + `Blob`, whitelist tabel `site_visit_*` pada backup/restore, serta header `Permissions-Policy` & `Strict-Transport-Security` di [.htaccess](file:///c:/xampp/htdocs/Alfi_Kitchen/.htaccess).
+- **Perapian Struktur Root**: Memindahkan `header.php` & `footer.php` ke `views/` dan `hero.jpg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` ke `assets/img/`.
+
 ## 2026-11-17
 
 ### Added

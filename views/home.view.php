@@ -27,20 +27,54 @@
 .home-nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   font-weight: 600;
   font-size: 15px;
 }
-.home-nav-links a {
+.home-nav-links a:not(.home-nav-cta) {
+  position: relative;
+  padding: 6px 2px;
   color: var(--fg);
   text-decoration: none;
 }
-.home-nav-links a:hover,
-.home-nav-links a.home-nav-cta {
+.home-nav-links a:not(.home-nav-cta)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+.home-nav-links a:not(.home-nav-cta):hover {
   color: var(--accent);
 }
+.home-nav-links a:not(.home-nav-cta):hover::after {
+  transform: scaleX(1);
+}
+.home-nav-links a.home-nav-cta {
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(180, 80, 26, 0.18);
+}
 .home-nav-links a.home-nav-cta:hover {
-  opacity: 0.85;
+  background: #9c4314;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(180, 80, 26, 0.28);
+}
+.home-nav-links a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 999px;
 }
 
 /* Hero Split (Opsi A — Krem Hangat) */
@@ -335,8 +369,11 @@
     font-size: 22px;
   }
   .home-nav-links {
-    gap: 18px;
+    gap: 14px;
     font-size: 14px;
+  }
+  .home-nav-links a.home-nav-cta {
+    padding: 7px 14px;
   }
   .home-hero-media .hero.swiper {
     border-radius: 24px;

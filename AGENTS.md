@@ -6,19 +6,19 @@
 ## Proyek
 - Katalog produk puding, dessert, dan salad buah rumahan. PHP native + MySQL/PDO, CSS vanilla, dan slider sentuh native (tanpa Swiper).
 - Pemesanan diarahkan ke WhatsApp; aplikasi belum menyediakan keranjang belanja, pembayaran, atau pelacakan pesanan.
-- Halaman utama: `index.php`, `product.php`, `header.php`/`footer.php`, dan tampilan di `views/`.
+- Halaman utama: `index.php`, `product.php`, `about.php`, serta tampilan & layout bersama di `views/` (`views/header.php`, `views/footer.php`, `views/home.view.php`).
 - Panel admin berada di `admin/` (autentikasi melalui `admin/auth_check.php`, CSRF melalui `admin/csrf_check.php`).
 
 ## Teknologi dan konvensi
 - Kode saat ini memerlukan PHP 8.0+ (`str_starts_with()`); CI menggunakan PHP 8.2. Jangan menyatakan aplikasi kompatibel dengan PHP 7.4 kecuali kompatibilitas telah dipulihkan dan diuji.
 - Tes tidak memerlukan Composer; jalankan `C:\xampp\php\php.exe tests\run_tests.php`. Untuk daftar suite gunakan `--list-suites`; untuk memilih suite gunakan `--suite=NamaSuiteLain,NamaSuiteBerikutnya`.
 - Entry point aplikasi memuat `includes/bootstrap.php`: gunakan `config.php` root bila tersedia demi kompatibilitas konfigurasi lama, atau fallback ke `includes/config.php` yang membaca `.env`. Jangan pernah meng-commit kredensial, `.env`, atau `config.php` yang berisi rahasia. `config.example.php` adalah template opsional.
-- Database memakai PDO. Migrasi berada di `database/migrations/` (v01–v05), dan dijalankan melalui `php database/migrate.php` atau panel admin.
-- Helper berada di `includes/` (konfigurasi, `env_loader`, `seo_helpers`, `fallback_logo`, `DatabaseMigrator`) dan `admin/helpers/db_helper.php`.
+- Database memakai PDO. Migrasi berada di `database/migrations/` (v01–v07), dan dijalankan melalui `php database/migrate.php` atau panel admin.
+- Helper berada di `includes/` (konfigurasi, `env_loader`, `seo_helpers`, `fallback_logo`, `visit_tracker`, `DatabaseMigrator`) dan `admin/helpers/db_helper.php`.
 - Semua halaman admin harus memuat `auth_check.php` dan memeriksa CSRF pada request POST. Catat aksi melalui `log_admin_action()`.
 
 ## Aturan keamanan (jangan dilanggar)
-- `thumb.php`: gunakan `resolve_thumbnail_path()`; jangan membaca `$_GET['file']` secara langsung. Hanya layani file di `uploads/` dan file root yang masuk daftar izin.
+- `thumb.php`: gunakan `resolve_thumbnail_path()`; jangan membaca `$_GET['file']` secara langsung. Hanya layani file di `uploads/` dan file statis yang masuk daftar izin (`assets/img/`).
 - Penghapusan gambar: hanya melalui `delete_uploaded_image()` di `admin/helpers/db_helper.php` untuk mencegah path traversal.
 - Upload saat ini membatasi ukuran file hingga 5 MB, memvalidasi MIME dan struktur gambar, serta membatasi dimensi hingga 40 juta piksel. Kompresi bersifat best-effort jika GD tersedia. Pertahankan batas ini dan periksa dampak memori/runtime sebelum menaikkannya.
 - Format logo konsisten: UI dan handler dibatasi khusus gambar PNG murni (disimpan sebagai `logo.png`) dengan validasi MIME `image/png` dan pesan error yang sesuai.
@@ -35,7 +35,7 @@
 - Runner `tests\run_tests.php` tanpa opsi menjalankan semua suite untuk menjaga kompatibilitas CI. Gunakan `--list-suites` untuk melihat suite yang tersedia dan `--suite=NamaSuite[,NamaSuite]` untuk subset; nama harus cocok persis. Untuk perubahan berisiko rendah, pilih suite terkait; tetap jalankan seluruh suite sebelum rilis.
 - Perubahan dokumentasi saja tidak memerlukan tes kecuali dokumentasi mengubah instruksi operasional; periksa fakta dan tautan terkait.
 - Laporkan perintah, hasil aktual (termasuk jumlah yang dijalankan bila tersedia), alasan pemilihan level, serta batas verifikasi yang belum dilakukan. Jangan mengandalkan jumlah tes tetap.
-- Cakupan suite saat ini: `SyntaxTest`, `AdminRefactorTest`, `ThumbSecurityTest`, `UploadHelperRefactorTest`, `DatabaseMigratorTest`, `FallbackLogoTest`, `EnvLoaderTest`, `BackupAndLogTest`, `SeoAndRoutingTest`, `HppCalcTest`, `HppIngredientTest`, `HppIngredientPageTest`, `HppRecipeRepositoryTest`, `HppRecipeEditorPageTest`, `HppRecipeListPageTest`, `DatabaseRestoreTest`, dan `TestRunnerCliTest`.
+- Cakupan suite saat ini: `SyntaxTest`, `AdminRefactorTest`, `ThumbSecurityTest`, `UploadHelperRefactorTest`, `DatabaseMigratorTest`, `FallbackLogoTest`, `EnvLoaderTest`, `BackupAndLogTest`, `SeoAndRoutingTest`, `HppCalcTest`, `HppIngredientTest`, `HppIngredientPageTest`, `HppRecipeRepositoryTest`, `HppRecipeEditorPageTest`, `HppRecipeListPageTest`, `DatabaseRestoreTest`, `VisitTrackerTest`, dan `TestRunnerCliTest`.
 - CI menjalankan tes sebelum deployment (`.github/workflows/deploy.yml`).
 - GD bersifat opsional pada PHP CLI lokal. Jalur fallback tanpa GD lebih mudah diuji daripada perilaku resize/WebP yang memerlukan ekstensi GD aktif.
 
