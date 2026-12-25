@@ -38,7 +38,11 @@ jobs:
             .env
             .env.example
             **/*.md
+            **/*.zip
             tests/**
             **/node_modules/**
+            graphify-out/**
+            scratch/**
             config.php
+            config.local.php
             config.example.php
