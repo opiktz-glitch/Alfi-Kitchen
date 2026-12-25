@@ -9,7 +9,7 @@ $canonicalPath = 'about.php';
 
 // Ambil gambar hero terbaru dari database (fallback ke hero.jpg)
 $heroRow = $pdo->query("SELECT image FROM hero_images ORDER BY id DESC LIMIT 1")->fetch();
-$heroFile = !empty($heroRow['image']) ? (string) $heroRow['image'] : 'hero.jpg';
+$heroFile = !empty($heroRow['image']) ? (string) $heroRow['image'] : 'assets/img/hero.jpg';
 $heroImageUrl = 'thumb.php?file=' . urlencode($heroFile) . '&w=1200&q=75';
 $preloadImage = $heroImageUrl;
 $pageImage = $heroFile;
@@ -30,7 +30,7 @@ $aboutWaUrl = $waDigits !== '' ? whatsapp_url($waDigits, 'Halo Alfi Kitchen, say
 $storeAddress = trim((string) ($aboutSettings['footer_address'] ?? ''));
 
 record_site_visit($pdo, 'about', 'Tentang Kami');
-include 'header.php';
+include __DIR__ . '/views/header.php';
 ?>
 <style>
   .about-nav {
@@ -353,4 +353,4 @@ include 'header.php';
   </div>
 </main>
 
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/views/footer.php'; ?>

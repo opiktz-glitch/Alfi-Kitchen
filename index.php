@@ -16,8 +16,8 @@ if (!empty($hero_images)) {
     $preloadImageSrcset = 'thumb.php?file=' . $firstHero . '&w=420&q=65 420w, thumb.php?file=' . $firstHero . '&w=640&q=65 640w, thumb.php?file=' . $firstHero . '&w=800&q=68 800w';
     $preloadImageSizes = '(max-width: 480px) 100vw, (max-width: 768px) 640px, 800px';
 } else {
-    $preloadImage = 'thumb.php?file=hero.jpg&w=640&q=65';
-    $preloadImageSrcset = 'thumb.php?file=hero.jpg&w=420&q=65 420w, thumb.php?file=hero.jpg&w=640&q=65 640w, thumb.php?file=hero.jpg&w=800&q=68 800w';
+    $preloadImage = 'thumb.php?file=assets%2Fimg%2Fhero.jpg&w=640&q=65';
+    $preloadImageSrcset = 'thumb.php?file=assets%2Fimg%2Fhero.jpg&w=420&q=65 420w, thumb.php?file=assets%2Fimg%2Fhero.jpg&w=640&q=65 640w, thumb.php?file=assets%2Fimg%2Fhero.jpg&w=800&q=68 800w';
     $preloadImageSizes = '(max-width: 480px) 100vw, (max-width: 768px) 640px, 800px';
 }
 
@@ -41,7 +41,7 @@ $jsonLd = [
 	'name' => 'Alfi Kitchen',
 	'description' => $pageDescription,
 	'url' => site_url(''),
-	'image' => site_url(file_exists(__DIR__ . '/uploads/logo.png') ? 'uploads/logo.png' : 'hero.jpg'),
+	'image' => site_url(file_exists(__DIR__ . '/uploads/logo.png') ? 'uploads/logo.png' : 'assets/img/hero.jpg'),
 	'servesCuisine' => ['Puding', 'Dessert', 'Salad Buah'],
 	'inLanguage' => 'id',
 ];

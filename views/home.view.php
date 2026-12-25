@@ -1,4 +1,4 @@
-<?php include 'header.php'; ?>
+<?php include __DIR__ . '/header.php'; ?>
 
 <style>
 .home-shell {
@@ -393,8 +393,8 @@
               <?php endforeach; ?>
             <?php else: ?>
               <div class="swiper-slide">
-                <img src="thumb.php?file=hero.jpg&w=640&q=65"
-                     srcset="thumb.php?file=hero.jpg&w=420&q=65 420w, thumb.php?file=hero.jpg&w=640&q=65 640w, thumb.php?file=hero.jpg&w=800&q=68 800w"
+                <img src="thumb.php?file=assets%2Fimg%2Fhero.jpg&w=640&q=65"
+                     srcset="thumb.php?file=assets%2Fimg%2Fhero.jpg&w=420&q=65 420w, thumb.php?file=assets%2Fimg%2Fhero.jpg&w=640&q=65 640w, thumb.php?file=assets%2Fimg%2Fhero.jpg&w=800&q=68 800w"
                      sizes="(max-width: 480px) 100vw, (max-width: 860px) 640px, 540px"
                      alt="Puding, dessert, dan salad buah rumahan Alfi Kitchen"
                      width="800" height="450"
@@ -605,4 +605,4 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/footer.php'; ?>

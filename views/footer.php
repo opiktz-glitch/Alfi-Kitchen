@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
 
 if (!isset($wa_footer_number)) {
     $wa_footer_stmt = $pdo->prepare("SELECT setting_value FROM settings WHERE setting_key = 'whatsapp_number'");
@@ -15,8 +15,8 @@ $fi = $fi_stmt->fetchAll(PDO::FETCH_KEY_PAIR);
   <div class="footer-inner">
     <div class="footer-col footer-brand">
       <?php
-      $footerLogoFile = __DIR__ . '/uploads/logo.png';
-      $footerFallbackLogo = require __DIR__ . '/includes/fallback_logo.php';
+      $footerLogoFile = dirname(__DIR__) . '/uploads/logo.png';
+      $footerFallbackLogo = require dirname(__DIR__) . '/includes/fallback_logo.php';
       $footerLogoSrc = file_exists($footerLogoFile) ? 'uploads/logo.png?v=' . filemtime($footerLogoFile) : $footerFallbackLogo;
       ?>
       <img src="<?= htmlspecialchars($footerLogoSrc, ENT_QUOTES, 'UTF-8') ?>" class="footer-logo" width="72" height="72" alt="Alfi Kitchen" loading="lazy">
@@ -105,7 +105,7 @@ $fi = $fi_stmt->fetchAll(PDO::FETCH_KEY_PAIR);
   }
 </style>
 <?php
-require_once __DIR__ . '/includes/seo_helpers.php';
+require_once dirname(__DIR__) . '/includes/seo_helpers.php';
 $waUrl = whatsapp_url($wa_footer_number, 'Halo Alfi Kitchen, saya ingin memesan produk Anda.');
 ?>
 <a href="<?= htmlspecialchars($waUrl) ?>" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Pesan via WhatsApp">

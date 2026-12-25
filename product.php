@@ -11,7 +11,7 @@ function product_not_found() {
     $pageTitle = 'Produk Tidak Ditemukan | Alfi Kitchen';
     $pageDescription = 'Produk yang Anda cari tidak ditemukan. Lihat pilihan puding, dessert, dan salad buah dari Alfi Kitchen.';
     $noindex = true;
-    include 'header.php';
+    include __DIR__ . '/views/header.php';
     // Logo melayang (konsisten dengan halaman produk) agar pengunjung 404 mudah kembali ke beranda
     echo '<a href="index.php" class="floating-logo" title="Kembali ke Beranda" style="position: fixed; z-index: 999;"><img src="' . htmlspecialchars($logo_src) . '" alt="Alfi Kitchen Logo"></a>';
     echo '<main style="padding: 80px 6vw; min-height: 60vh; text-align: center;">';
@@ -19,7 +19,7 @@ function product_not_found() {
     echo '<p style="color: var(--muted); margin: 0 0 28px;">Produk yang Anda cari mungkin sudah dihapus atau alamatnya salah.</p>';
     echo '<a href="index.php#menu" style="display: inline-block; background: var(--accent); color: #fff; padding: 14px 36px; border-radius: 30px; text-decoration: none; font-weight: 600;">Lihat Semua Produk</a>';
     echo '</main>';
-    include 'footer.php';
+    include __DIR__ . '/views/footer.php';
     exit;
 }
 
@@ -135,7 +135,7 @@ $jsonLd = [
     ],
 ];
 
-include 'header.php';
+include __DIR__ . '/views/header.php';
 ?>
 <!-- Logo Melayang Fixed -->
 <a href="index.php" class="floating-logo" title="Kembali ke Beranda" style="position: fixed; z-index: 999;">
@@ -213,4 +213,4 @@ include 'header.php';
   </div>
   
 </main>
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/views/footer.php'; ?>

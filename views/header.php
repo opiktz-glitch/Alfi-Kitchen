@@ -10,7 +10,7 @@
 <title><?= htmlspecialchars($pageTitle ?? 'Alfi Kitchen — Landing Page', ENT_QUOTES, 'UTF-8') ?></title>
 <meta name="description" content="<?= htmlspecialchars($pageDescription ?? 'Puding, dessert, dan salad buah buatan rumahan dari Alfi Kitchen. Pesan langsung melalui WhatsApp.', ENT_QUOTES, 'UTF-8') ?>">
 <?php
-require_once __DIR__ . '/includes/seo_helpers.php';
+require_once dirname(__DIR__) . '/includes/seo_helpers.php';
 
 // Nilai SEO bisa di-override per halaman sebelum include 'header.php':
 // $canonicalPath (mis. 'product.php?id=3'), $pageImage (path/URL gambar), $ogType, $noindex
@@ -20,7 +20,7 @@ $seoCanonical = site_url($canonicalPath ?? basename($_SERVER['SCRIPT_NAME'] ?? '
 if (($canonicalPath ?? null) === null && basename($_SERVER['SCRIPT_NAME'] ?? '') === 'index.php') {
     $seoCanonical = site_url('');
 }
-$seoImage = $pageImage ?? (file_exists(__DIR__ . '/uploads/logo.png') ? 'uploads/logo.png' : 'hero.jpg');
+$seoImage = $pageImage ?? (file_exists(dirname(__DIR__) . '/uploads/logo.png') ? 'uploads/logo.png' : 'assets/img/hero.jpg');
 if (!preg_match('#^https?://#i', $seoImage)) {
     $seoImage = site_url($seoImage);
 }
@@ -41,7 +41,7 @@ if (strpos($__seoImg, $__seoBase . '/') === 0) {
         $__seoRel = substr($__seoRel, strlen($__seoBasePath) + 1);
     }
 }
-$__seoFile = __DIR__ . '/' . $__seoRel;
+$__seoFile = dirname(__DIR__) . '/' . $__seoRel;
 if (is_file($__seoFile)) {
     $__seoSize = @getimagesize($__seoFile);
     if (is_array($__seoSize)) {
@@ -81,7 +81,7 @@ $seoType = $ogType ?? 'website';
 <?php if (!empty($jsonLd)): ?>
 <script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php endif; ?>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 <link rel="manifest" href="manifest.webmanifest">
@@ -281,8 +281,8 @@ $seoType = $ogType ?? 'website';
 
 <?php
 $logo_path = 'uploads/logo.png';
-$logo_file = __DIR__ . '/' . $logo_path;
+$logo_file = dirname(__DIR__) . '/' . $logo_path;
 // Pakai filemtime (bukan time()) agar logo tetap bisa di-cache browser/CDN
-$fallbackLogo = require __DIR__ . '/includes/fallback_logo.php';
+$fallbackLogo = require dirname(__DIR__) . '/includes/fallback_logo.php';
 $logo_src = file_exists($logo_file) ? $logo_path . '?v=' . filemtime($logo_file) : $fallbackLogo;
 ?>

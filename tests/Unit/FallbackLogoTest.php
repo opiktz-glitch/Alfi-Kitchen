@@ -9,7 +9,7 @@ class FallbackLogoTest extends TestCase
 {
     private const PROJECT_ROOT = __DIR__ . '/../../';
     private const FALLBACK_FILE = __DIR__ . '/../../includes/fallback_logo.php';
-    private const HEADER_FILE = __DIR__ . '/../../header.php';
+    private const HEADER_FILE = __DIR__ . '/../../views/header.php';
     private const HOME_VIEW_FILE = __DIR__ . '/../../views/home.view.php';
 
     public function testFallbackLogoFileExists(): void
@@ -65,7 +65,7 @@ class FallbackLogoTest extends TestCase
     public function testHeaderRequiresFallbackFromProjectRoot(): void
     {
         $this->assertStringContainsString(
-            "require __DIR__ . '/includes/fallback_logo.php'",
+            "require dirname(__DIR__) . '/includes/fallback_logo.php'",
             file_get_contents(self::HEADER_FILE)
         );
     }

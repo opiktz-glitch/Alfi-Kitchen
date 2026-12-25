@@ -5,7 +5,7 @@ header('X-Robots-Tag: noindex, nofollow');
 $pageTitle = '404 - Halaman Tidak Ditemukan | Alfi Kitchen';
 $pageDescription = 'Maaf, halaman yang Anda cari tidak dapat ditemukan di Alfi Kitchen.';
 
-include 'header.php';
+include __DIR__ . '/views/header.php';
 ?>
 
 <style>
@@ -109,4 +109,4 @@ include 'header.php';
     </div>
 </main>
 
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/views/footer.php'; ?>

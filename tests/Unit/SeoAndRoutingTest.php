@@ -76,7 +76,7 @@ class SeoAndRoutingTest extends TestCase
 
     public function testFloatingWhatsappButtonIsIconOnlyAndAccessible(): void
     {
-        $footer = file_get_contents(__DIR__ . '/../../footer.php');
+        $footer = file_get_contents(__DIR__ . '/../../views/footer.php');
 
         $this->assertStringContainsString('width: 56px', $footer);
         $this->assertStringContainsString('aria-label="Pesan via WhatsApp"', $footer);
@@ -106,7 +106,7 @@ class SeoAndRoutingTest extends TestCase
 
     public function testHeaderIncludesManifestAndMobileMetaTags(): void
     {
-        $headerContent = file_get_contents(__DIR__ . '/../../header.php');
+        $headerContent = file_get_contents(__DIR__ . '/../../views/header.php');
         $this->assertStringContainsString('rel="manifest"', $headerContent);
         $this->assertStringContainsString('manifest.webmanifest', $headerContent);
         $this->assertStringContainsString('name="apple-mobile-web-app-capable"', $headerContent);
@@ -134,7 +134,7 @@ class SeoAndRoutingTest extends TestCase
 
     public function testHomepageProductListDoesNotClipCategories(): void
     {
-        $header = file_get_contents(__DIR__ . '/../../header.php');
+        $header = file_get_contents(__DIR__ . '/../../views/header.php');
         $homeView = file_get_contents(__DIR__ . '/../../views/home.view.php');
 
         $this->assertStringNotContainsString('max-height:250px', $header);

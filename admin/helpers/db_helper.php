@@ -95,7 +95,7 @@ if (!function_exists('resolve_project_path')) {
 if (!function_exists('thumbnail_allowed_root_files')) {
     function thumbnail_allowed_root_files(): array
     {
-        return ['hero.jpg', 'apple-touch-icon.png'];
+        return ['assets/img/hero.jpg', 'assets/img/apple-touch-icon.png'];
     }
 }
 

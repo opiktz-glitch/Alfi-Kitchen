@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Syarat & Ketentuan Pemesanan | Alfi Kitchen';
 $pageDescription = 'Informasi pemesanan Alfi Kitchen melalui WhatsApp, konfirmasi produk, dan pengiriman langsung ke alamat tujuan.';
-include 'header.php';
+include __DIR__ . '/views/header.php';
 ?>
 
 <!-- Override Header positioning untuk halaman non-hero -->
@@ -93,4 +93,4 @@ include 'header.php';
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/views/footer.php'; ?>

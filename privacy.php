@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Kebijakan Privasi | Alfi Kitchen';
 $pageDescription = 'Pelajari informasi yang digunakan Alfi Kitchen saat pemesanan melalui WhatsApp dan cara informasi tersebut digunakan.';
-include 'header.php';
+include __DIR__ . '/views/header.php';
 ?>
 
 <!-- Override Header positioning untuk halaman non-hero -->
@@ -96,4 +96,4 @@ include 'header.php';
     </div>
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include __DIR__ . '/views/footer.php'; ?>
