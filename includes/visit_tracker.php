@@ -58,7 +58,8 @@ if (!function_exists('visit_tracker_tables_ready')) {
             }
             $rows = $pdo->query("SHOW TABLES LIKE 'site_visit_%'")->fetchAll(PDO::FETCH_COLUMN);
             return in_array('site_visit_stats', $rows, true) && in_array('site_visit_uniques', $rows, true);
-        } catch (Throwable $e) {
+        } catch (PDOException $e) {
+            error_log('visit_tracker_tables_ready failed: ' . $e->getMessage());
             return false;
         }
     }
@@ -149,7 +150,8 @@ if (!function_exists('record_site_visit')) {
             $pruneStmt = $pdo->prepare('DELETE FROM site_visit_uniques WHERE visit_date < ?');
             $pruneStmt->execute([$cutoff]);
             return true;
-        } catch (Throwable $e) {
+        } catch (PDOException $e) {
+            error_log('record_site_visit failed: ' . $e->getMessage());
             return false;
         }
     }

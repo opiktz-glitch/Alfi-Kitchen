@@ -52,7 +52,6 @@ try {
 
     // Create dan Insert dari Parent ke Child
     foreach ($tables as $table) {
-        // Tambahkan perintah Buat Tabel
         $stmt = $pdo->query("SHOW CREATE TABLE `$table`");
         $row = $stmt->fetch(PDO::FETCH_NUM);
         if (!$row || empty($row[1])) {
@@ -60,7 +59,6 @@ try {
         }
         $sqlScript .= $row[1] . ";\n\n";
 
-        // Tambahkan data
         $stmt = $pdo->query("SELECT * FROM `$table`");
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -87,7 +85,6 @@ try {
         ob_end_clean();
     }
 
-    // Download file otomatis
     header('Content-Type: application/octet-stream');
     header('Content-Disposition: attachment; filename="alfi_kitchen_backup_' . date('Ymd_His') . '.sql"');
     header('Content-Length: ' . strlen($sqlScript));

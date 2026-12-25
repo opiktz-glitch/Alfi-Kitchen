@@ -29,12 +29,16 @@ $currentWa = '';
 try {
     $stmt = $pdo->query("SELECT setting_value FROM settings WHERE setting_key = 'whatsapp_number' LIMIT 1");
     $currentWa = (string) $stmt->fetchColumn();
-} catch (Exception $e) {}
+} catch (PDOException $e) {
+    error_log('Dashboard whatsapp_number query failed: ' . $e->getMessage());
+}
 
 $heroCount = 0;
 try {
     $heroCount = (int) $pdo->query('SELECT COUNT(*) FROM hero_images')->fetchColumn();
-} catch (Exception $e) {}
+} catch (PDOException $e) {
+    error_log('Dashboard hero_images count failed: ' . $e->getMessage());
+}
 
 $hasLogo = file_exists(uploads_directory() . '/logo.png');
 
