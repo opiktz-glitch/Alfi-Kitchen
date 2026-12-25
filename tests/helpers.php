@@ -17,7 +17,8 @@ if (!function_exists('resolve_css_imports')) {
             $baseDir = dirname($filePath);
             $resolved = $content;
             foreach ($matches[1] as $importFile) {
-                $subFile = $baseDir . '/' . $importFile;
+                $cleanImport = strtok($importFile, '?#') ?: $importFile;
+                $subFile = $baseDir . '/' . $cleanImport;
                 if (file_exists($subFile)) {
                     $resolved .= "\n" . resolve_css_imports($subFile);
                 }
