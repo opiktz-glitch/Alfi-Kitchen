@@ -6,7 +6,7 @@
 ## Proyek
 - Katalog produk puding, dessert, dan salad buah rumahan. PHP native + MySQL/PDO, CSS vanilla, dan slider sentuh native (tanpa Swiper).
 - Pemesanan diarahkan ke WhatsApp; aplikasi belum menyediakan keranjang belanja, pembayaran, atau pelacakan pesanan.
-- Halaman utama: `index.php`, `product.php`, `about.php`, serta tampilan & layout bersama di `views/` (`views/header.php`, `views/footer.php`, `views/home.view.php`).
+- Halaman utama: `index.php`, `product.php`, `about.php`, serta tampilan & layout bersama di `views/` (`views/header.php`, `views/footer.php`, `views/navbar.php`, `views/home.view.php`).
 - Panel admin berada di `admin/` (autentikasi melalui `admin/auth_check.php`, CSRF melalui `admin/csrf_check.php`).
 
 ## Teknologi dan konvensi

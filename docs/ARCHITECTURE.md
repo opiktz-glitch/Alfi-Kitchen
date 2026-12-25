@@ -19,7 +19,7 @@ pembayaran, atau pelacakan pesanan.
 | Lokasi | Tanggung jawab |
 |---|---|
 | `index.php`, `product.php`, `about.php`, `privacy.php`, `terms.php` | Halaman publik, pembacaan katalog, dan halaman informasi. |
-| `views/header.php`, `views/footer.php`, `views/home.view.php` | Kerangka HTML, metadata/SEO, presentasi homepage, serta tautan WhatsApp. |
+| `views/header.php`, `views/footer.php`, `views/navbar.php`, `views/home.view.php` | Kerangka HTML, metadata/SEO, navigasi bersama halaman publik, presentasi homepage, serta tautan WhatsApp. |
 | `assets/img/` | Ikon PWA (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) dan gambar fallback (`hero.jpg`). |
 | `admin/` | Panel pengelolaan produk, varian, gambar hero, pengaturan, log, dan backup. |
 | `admin/auth.php`, `admin/auth_check.php`, `admin/csrf_check.php` | Sesi admin, autentikasi halaman, token CSRF, dan helper log aktivitas. |
