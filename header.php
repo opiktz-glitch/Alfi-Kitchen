@@ -98,7 +98,11 @@ $seoType = $ogType ?? 'website';
     --bg:#fbf1e3; --fg:#3b2a1e; --muted:#5e4129; --accent:#b4501a; --card:#ffffff; --line:#eedec9;
     box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   }
-  *{box-sizing:border-box; transition: all 0.2s ease;}
+  *{box-sizing:border-box;}
+  a, button, .home-product-card{transition:color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;}
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
   html{scroll-padding-top:env(safe-area-inset-top,0px);}
   body{margin:0; background:var(--bg); color:var(--fg); font-family:'Inter', sans-serif; overflow-x:hidden;}
 
