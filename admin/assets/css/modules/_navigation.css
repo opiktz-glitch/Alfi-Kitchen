@@ -42,6 +42,9 @@
   color: #ffffff;
 }
 
+.admin-sidebar {
+  box-sizing: border-box;
+  width: 240px;
   flex: 0 0 240px;
   background: var(--card);
   border-right: 1px solid var(--line);
