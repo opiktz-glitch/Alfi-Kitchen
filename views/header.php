@@ -325,7 +325,7 @@ $__sheetHref = is_file($__sheetFile) ? $pageStylesheet . '?v=' . filemtime($__sh
   }
   footer .footer-inner{
     max-width:1120px; margin:0 auto; padding:0;
-    display:grid; grid-template-columns:1.4fr 0.8fr 1.3fr 0.7fr; gap:28px 36px; align-items:start;
+    display:grid; grid-template-columns:1.25fr 0.7fr 1.45fr 0.65fr; gap:28px 32px; align-items:start;
   }
   footer .footer-col{ min-width:0; }
   footer .footer-brand{ display:flex; align-items:flex-start; gap:16px; justify-content:flex-start; }
@@ -338,9 +338,12 @@ $__sheetHref = is_file($__sheetFile) ? $pageStylesheet . '?v=' . filemtime($__sh
   footer .footer-slogan{ font-family:'Playfair Display', Georgia, serif; font-style:italic; font-size:.92rem; font-weight:600; color:var(--accent); line-height:1.2; }
   footer .footer-tagline{ margin:0; color:var(--muted); font-size:.85rem; line-height:1.55; max-width:28ch; }
   footer .footer-heading{ margin:0 0 12px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
-  footer .footer-item{ display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; font-size:.86rem; line-height:1.5; }
-  footer .footer-label{ color:var(--fg); font-weight:600; min-width:48px; flex-shrink:0; }
-  footer a{color:var(--fg); text-decoration:none; font-weight:600;}
+  footer .footer-item{ display:flex; gap:10px; align-items:baseline; margin-bottom:8px; font-size:.86rem; line-height:1.55; }
+  footer .footer-label{ color:var(--fg); font-weight:600; min-width:56px; flex-shrink:0; }
+  footer .footer-item > span:last-child{ color:var(--muted); }
+  footer a{color:var(--fg); text-decoration:none; font-weight:500;}
+  footer .footer-item .footer-link{ color:var(--accent); font-weight:600; word-break:break-word; }
+  footer .footer-item .footer-link:hover{ text-decoration:underline; }
   footer a:hover {color: var(--accent);}
   footer .footer-links{ display:flex; flex-direction:column; gap:8px; }
   footer .footer-social-links{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }

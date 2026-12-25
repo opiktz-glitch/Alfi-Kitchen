@@ -35,16 +35,16 @@ $fi = $fi_stmt->fetchAll(PDO::FETCH_KEY_PAIR);
     <div class="footer-col footer-contact">
       <h3 class="footer-heading">Kontak &amp; Jam</h3>
       <?php if (!empty($fi['footer_hours'])): ?>
-        <div class="footer-item"><span class="footer-label">Jam:</span> <span><?= htmlspecialchars($fi['footer_hours']) ?></span></div>
+        <div class="footer-item"><span class="footer-label">Jam</span> <span><?= htmlspecialchars($fi['footer_hours']) ?></span></div>
       <?php endif; ?>
       <?php if (!empty($fi['footer_address'])): ?>
-        <div class="footer-item"><span class="footer-label">Alamat:</span> <span><?= htmlspecialchars($fi['footer_address']) ?></span></div>
+        <div class="footer-item"><span class="footer-label">Alamat</span> <span><?= htmlspecialchars($fi['footer_address']) ?></span></div>
       <?php endif; ?>
       <?php if (!empty($fi['footer_email'])): ?>
-        <div class="footer-item"><span class="footer-label">Email:</span> <a href="mailto:<?= htmlspecialchars($fi['footer_email']) ?>" class="footer-link"><?= htmlspecialchars($fi['footer_email']) ?></a></div>
+        <div class="footer-item"><span class="footer-label">Email</span> <a href="mailto:<?= htmlspecialchars($fi['footer_email']) ?>" class="footer-link"><?= htmlspecialchars($fi['footer_email']) ?></a></div>
       <?php endif; ?>
       <?php if (!empty($fi['footer_maps'])): ?>
-        <div class="footer-item"><span class="footer-label">Maps:</span> <a href="<?= htmlspecialchars($fi['footer_maps']) ?>" target="_blank" rel="noopener" class="footer-link">Lihat di Maps</a></div>
+        <div class="footer-item"><span class="footer-label">Maps</span> <a href="<?= htmlspecialchars($fi['footer_maps']) ?>" target="_blank" rel="noopener" class="footer-link">Lihat di Maps</a></div>
       <?php endif; ?>
     </div>
     <div class="footer-col footer-social">
