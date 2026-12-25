@@ -120,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['hero_image'])) {
         $message = "Gagal menyimpan nomor WhatsApp.";
     }
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_footer_info'])) {
-    $keys = ['footer_instagram','footer_facebook','footer_tiktok','footer_hours','footer_address','footer_email','footer_maps'];
+    $keys = ['footer_instagram','footer_facebook','footer_tiktok','footer_hours','footer_address','footer_email','footer_maps','footer_tagline'];
     $stmt = $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?");
     foreach ($keys as $k) {
         $v = trim((string)($_POST[$k] ?? ''));
@@ -155,7 +155,7 @@ $home_content_stmt = $pdo->query(
     "SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('home_title', 'home_description')"
 );
 $home_content = $home_content_stmt ? $home_content_stmt->fetchAll(PDO::FETCH_KEY_PAIR) : [];
-$footer_stmt = $pdo->query("SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('footer_instagram','footer_facebook','footer_tiktok','footer_hours','footer_address','footer_email','footer_maps')");
+$footer_stmt = $pdo->query("SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('footer_instagram','footer_facebook','footer_tiktok','footer_hours','footer_address','footer_email','footer_maps','footer_tagline')");
 $footer_info = $footer_stmt ? $footer_stmt->fetchAll(PDO::FETCH_KEY_PAIR) : [];
 $current_footer = [
     'instagram' => $footer_info['footer_instagram'] ?? '',
@@ -165,6 +165,7 @@ $current_footer = [
     'address' => $footer_info['footer_address'] ?? '',
     'email' => $footer_info['footer_email'] ?? '',
     'maps' => $footer_info['footer_maps'] ?? '',
+    'tagline' => $footer_info['footer_tagline'] ?? '',
 ];
 $current_home_title = $home_content['home_title'] ?? "Selamat Datang di\nAlfi Kitchen";
 $current_home_description = $home_content['home_description'] ?? 'Puding lembut berlapis buah, Dessert manis dalam kemasan praktis, Salad buah bersaus creamy, hingga Wanpaku Sandwich segar — semua dibuat rumahan dari bahan pilihan, siap menemani hari-harimu.';
@@ -306,6 +307,7 @@ if (isset($_GET['tab'])) {
                             <div class="form-group"><label for="footer-tt-input">TikTok URL <span class="field-info-tip" tabindex="0" data-tip="Masukkan tautan profil lengkap diawali https://tiktok.com/@..." title="Masukkan tautan profil lengkap diawali https://tiktok.com/@..." aria-label="Masukkan tautan profil lengkap diawali https://tiktok.com/@..."><?= admin_icon('info') ?></span></label><input type="text" id="footer-tt-input" name="footer_tiktok" value="<?= htmlspecialchars($current_footer['tiktok']) ?>" class="form-control"></div>
 
                             <div class="settings-group-title"><span>Operasional &amp; Lokasi</span></div>
+                            <div class="form-group"><label for="footer-tagline-input">Tagline Footer <span class="field-info-tip" tabindex="0" data-tip="Teks singkat di bawah Alfi Kitchen &amp; Always Fresh pada footer website." title="Teks singkat di bawah Alfi Kitchen &amp; Always Fresh pada footer website." aria-label="Teks singkat di bawah Alfi Kitchen dan Always Fresh pada footer website."><?= admin_icon('info') ?></span></label><input type="text" id="footer-tagline-input" name="footer_tagline" maxlength="160" value="<?= htmlspecialchars($current_footer['tagline']) ?>" placeholder="Sajian manis dan segar buatan rumahan dari bahan pilihan." class="form-control"></div>
                             <div class="form-group"><label for="footer-hours-input">Jam Operasional <span class="field-info-tip" tabindex="0" data-tip="Contoh: Senin–Sabtu 09:00–17:00" title="Contoh: Senin–Sabtu 09:00–17:00" aria-label="Contoh: Senin–Sabtu 09:00–17:00"><?= admin_icon('info') ?></span></label><input type="text" id="footer-hours-input" name="footer_hours" value="<?= htmlspecialchars($current_footer['hours']) ?>" class="form-control"></div>
                             <div class="form-group"><label for="footer-addr-input">Alamat Toko</label><textarea id="footer-addr-input" name="footer_address" rows="2" class="form-control"><?= htmlspecialchars($current_footer['address']) ?></textarea></div>
                             <div class="form-group"><label for="footer-email-input">Email</label><input type="email" id="footer-email-input" name="footer_email" value="<?= htmlspecialchars($current_footer['email']) ?>" class="form-control"></div>

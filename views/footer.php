@@ -8,8 +8,12 @@ if (!isset($wa_footer_number)) {
     $wa_footer_number = $wa_footer_row ? $wa_footer_row['setting_value'] : '';
 }
 
-$fi_stmt = $pdo->query("SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('footer_instagram','footer_facebook','footer_tiktok','footer_hours','footer_address','footer_email','footer_maps')");
+$fi_stmt = $pdo->query("SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('footer_instagram','footer_facebook','footer_tiktok','footer_hours','footer_address','footer_email','footer_maps','footer_tagline')");
 $fi = $fi_stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+$footerTagline = trim((string) ($fi['footer_tagline'] ?? ''));
+if ($footerTagline === '') {
+    $footerTagline = 'Sajian manis dan segar buatan rumahan dari bahan pilihan.';
+}
 ?>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -23,7 +27,7 @@ $fi = $fi_stmt->fetchAll(PDO::FETCH_KEY_PAIR);
       <div class="footer-brand-copy">
         <span class="footer-brand-text">Alfi Kitchen</span>
         <span class="footer-slogan">Always Fresh</span>
-        <p class="footer-tagline">Puding, dessert, dan salad buah buatan rumahan dari bahan pilihan.</p>
+        <p class="footer-tagline"><?= htmlspecialchars($footerTagline, ENT_QUOTES, 'UTF-8') ?></p>
       </div>
     </div>
     <div class="footer-col footer-links">
