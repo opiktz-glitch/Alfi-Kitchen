@@ -238,6 +238,7 @@ $seoType = $ogType ?? 'website';
   }
   footer .footer-brand-copy{ display:flex; flex-direction:column; gap:6px; min-width:0; }
   footer .footer-brand-text{ color:var(--fg); font-weight:700; font-size:1.25rem; line-height:1.2; display:block; font-family:'Playfair Display', Georgia, serif; }
+  footer .footer-slogan{ font-family:'Playfair Display', Georgia, serif; font-style:italic; font-size:.92rem; font-weight:600; color:var(--accent); line-height:1.2; }
   footer .footer-tagline{ margin:0; color:var(--muted); font-size:.85rem; line-height:1.55; max-width:28ch; }
   footer .footer-heading{ margin:0 0 12px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
   footer .footer-item{ display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; font-size:.86rem; line-height:1.5; }

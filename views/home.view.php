@@ -59,11 +59,12 @@
   min-width: 0;
 }
 .home-eyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--accent);
-  text-transform: uppercase;
 }
 .home-hero-copy h1 {
   margin: 0;
@@ -239,22 +240,6 @@
   width: 24px;
   border-radius: 4px;
 }
-.home-fresh-badge {
-  position: absolute;
-  left: -16px;
-  bottom: 32px;
-  z-index: 25;
-  background: #fff;
-  color: var(--fg);
-  padding: 12px 20px;
-  border-radius: 999px;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: 20px;
-  box-shadow: 0 10px 26px rgba(59, 42, 30, 0.14);
-  pointer-events: none;
-}
-
 /* Section Produk */
 .home-products-section {
   padding-bottom: 64px;
@@ -337,12 +322,6 @@
     aspect-ratio: 4 / 3;
     max-height: 440px;
   }
-  .home-fresh-badge {
-    left: 12px;
-    bottom: 20px;
-    font-size: 17px;
-    padding: 9px 16px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -381,7 +360,7 @@
   <main>
     <section class="home-hero-split" aria-label="Perkenalan Alfi Kitchen">
       <div class="home-hero-copy">
-        <span class="home-eyebrow">PUDING · DESSERT · SALAD BUAH</span>
+        <span class="home-eyebrow">Always Fresh</span>
         <h1><?= nl2br(htmlspecialchars($homeTitle, ENT_QUOTES, 'UTF-8')) ?></h1>
         <p><?= nl2br(htmlspecialchars($homeDescription, ENT_QUOTES, 'UTF-8')) ?></p>
         <div class="home-hero-actions">
@@ -442,8 +421,6 @@
 
           <div class="swiper-pagination" id="heroPagination"></div>
         </div>
-
-        <span class="home-fresh-badge">Always Fresh</span>
       </div>
     </section>
 

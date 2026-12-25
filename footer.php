@@ -22,6 +22,7 @@ $fi = $fi_stmt->fetchAll(PDO::FETCH_KEY_PAIR);
       <img src="<?= htmlspecialchars($footerLogoSrc, ENT_QUOTES, 'UTF-8') ?>" class="footer-logo" width="72" height="72" alt="Alfi Kitchen" loading="lazy">
       <div class="footer-brand-copy">
         <span class="footer-brand-text">Alfi Kitchen</span>
+        <span class="footer-slogan">Always Fresh</span>
         <p class="footer-tagline">Puding, dessert, dan salad buah buatan rumahan dari bahan pilihan.</p>
       </div>
     </div>
