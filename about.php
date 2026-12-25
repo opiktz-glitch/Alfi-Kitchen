@@ -33,84 +33,6 @@ record_site_visit($pdo, 'about', 'Tentang Kami');
 include __DIR__ . '/views/header.php';
 ?>
 <style>
-  .about-nav {
-    width: min(1120px, 88vw);
-    margin: 0 auto;
-    padding: 22px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-  }
-  .about-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--fg);
-    text-decoration: none;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-  }
-  .about-brand img {
-    width: 44px;
-    height: 44px;
-    border: 2px solid var(--line);
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
-  }
-  .about-nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    font-size: .94rem;
-    font-weight: 600;
-  }
-  .about-nav-links a:not(.about-nav-cta) {
-    position: relative;
-    padding: 6px 2px;
-    color: var(--fg);
-    text-decoration: none;
-  }
-  .about-nav-links a:not(.about-nav-cta)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 2px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 0.2s ease;
-  }
-  .about-nav-links a:not(.about-nav-cta):hover,
-  .about-nav-links a:not(.about-nav-cta)[aria-current="page"] {
-    color: var(--accent);
-  }
-  .about-nav-links a:not(.about-nav-cta):hover::after,
-  .about-nav-links a:not(.about-nav-cta)[aria-current="page"]::after {
-    transform: scaleX(1);
-  }
-  .about-nav-links a.about-nav-cta {
-    padding: 9px 20px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgba(180, 80, 26, 0.18);
-  }
-  .about-nav-links a.about-nav-cta:hover {
-    background: #9c4314;
-    color: #fff;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(180, 80, 26, 0.28);
-  }
-  .about-nav-links a:focus-visible,
   .about-offering:focus-visible,
   .about-cta-actions a:focus-visible {
     outline: 3px solid var(--accent);
@@ -299,9 +221,6 @@ include __DIR__ . '/views/header.php';
     border-color: var(--fg);
   }
   @media (max-width: 720px) {
-    .about-nav { padding: 16px 0; }
-    .about-nav-links { gap: 14px; font-size: .88rem; }
-    .about-nav-links a.about-nav-cta { padding: 7px 14px; }
     .about-hero { width: 100%; min-height: 460px; min-height: 62svh; border-radius: 0; }
     .about-content { width: min(calc(100% - 40px), 560px); }
     .about-story { grid-template-columns: 1fr; gap: 28px; padding: 48px 0; }
@@ -312,17 +231,10 @@ include __DIR__ . '/views/header.php';
   }
 </style>
 
-<nav class="about-nav" aria-label="Navigasi halaman Tentang Kami">
-  <a class="about-brand" href="index.php">
-    <img src="<?= htmlspecialchars($logo_src, ENT_QUOTES, 'UTF-8') ?>" width="44" height="44" alt="">
-    <span>Alfi Kitchen</span>
-  </a>
-  <div class="about-nav-links">
-    <a href="index.php#menu">Menu</a>
-    <a href="about.php" aria-current="page">Tentang</a>
-    <a href="<?= htmlspecialchars($aboutWaUrl, ENT_QUOTES, 'UTF-8') ?>"<?= $waDigits !== '' ? ' target="_blank" rel="noopener noreferrer"' : '' ?> class="about-nav-cta">Pesan</a>
-  </div>
-</nav>
+<?php
+$activePublicNav = 'about';
+include __DIR__ . '/views/navbar.php';
+?>
 
 <main>
   <section class="about-hero" aria-labelledby="about-title">

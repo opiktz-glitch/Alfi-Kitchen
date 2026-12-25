@@ -136,11 +136,8 @@ $jsonLd = [
 ];
 
 include __DIR__ . '/views/header.php';
+include __DIR__ . '/views/navbar.php';
 ?>
-<!-- Logo Melayang Fixed -->
-<a href="index.php" class="floating-logo" title="Kembali ke Beranda" style="position: fixed; z-index: 999;">
-    <img src="<?= $logo_src ?>" alt="Alfi Kitchen Logo">
-</a>
 
 <main class="product-page">
   <nav class="product-breadcrumb" aria-label="Breadcrumb">

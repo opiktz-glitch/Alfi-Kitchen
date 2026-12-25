@@ -2,17 +2,10 @@
 $pageTitle = 'Kebijakan Privasi | Alfi Kitchen';
 $pageDescription = 'Pelajari informasi yang digunakan Alfi Kitchen saat pemesanan melalui WhatsApp dan cara informasi tersebut digunakan.';
 include __DIR__ . '/views/header.php';
+include __DIR__ . '/views/navbar.php';
 ?>
 
-<!-- Override Header positioning untuk halaman non-hero -->
 <style>
-    header {
-        position: relative !important;
-        top: 0 !important;
-        background: #fff8ef !important;
-        padding-top: 20px !important;
-        padding-bottom: 20px !important;
-    }
     .page-wrapper {
         max-width: 800px;
         margin: 40px auto 80px;

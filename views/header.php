@@ -54,7 +54,11 @@ $seoType = $ogType ?? 'website';
 ?>
 <base href="<?= htmlspecialchars(site_url(''), ENT_QUOTES, 'UTF-8') ?>">
 <?php if (!empty($pageStylesheet)): ?>
-<link rel="stylesheet" href="<?= htmlspecialchars($pageStylesheet, ENT_QUOTES, 'UTF-8') ?>">
+<?php
+$__sheetFile = dirname(__DIR__) . '/' . ltrim($pageStylesheet, '/');
+$__sheetHref = is_file($__sheetFile) ? $pageStylesheet . '?v=' . filemtime($__sheetFile) : $pageStylesheet;
+?>
+<link rel="stylesheet" href="<?= htmlspecialchars($__sheetHref, ENT_QUOTES, 'UTF-8') ?>">
 <?php endif; ?>
 <link rel="canonical" href="<?= htmlspecialchars($seoCanonical, ENT_QUOTES, 'UTF-8') ?>">
 <?php if (!empty($noindex)): ?>
@@ -117,6 +121,95 @@ $seoType = $ogType ?? 'website';
   .logo{font-weight:600; font-size:1.2rem; color:var(--fg); font-family: 'Playfair Display', serif; font-style: italic; text-align: center;}
   .logo-container:hover .logo-img{transform: scale(1.1) rotate(5deg); box-shadow: 0 6px 14px rgba(232, 147, 90, 0.4);}
   .logo-container:hover .logo{color: var(--accent);}
+
+  /* Shared Public Navbar (dipakai di product, about, privacy, terms, 404) */
+  .site-nav {
+    width: min(1120px, 88vw);
+    margin: 0 auto;
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--fg);
+    text-decoration: none;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .site-brand img {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+  .site-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: .94rem;
+    font-weight: 600;
+  }
+  .site-nav-links a:not(.site-nav-cta) {
+    position: relative;
+    padding: 6px 2px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .site-nav-links a:not(.site-nav-cta)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+  }
+  .site-nav-links a:not(.site-nav-cta):hover,
+  .site-nav-links a:not(.site-nav-cta)[aria-current="page"] {
+    color: var(--accent);
+  }
+  .site-nav-links a:not(.site-nav-cta):hover::after,
+  .site-nav-links a:not(.site-nav-cta)[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+  .site-nav-links a.site-nav-cta {
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(180, 80, 26, 0.18);
+  }
+  .site-nav-links a.site-nav-cta:hover {
+    background: #9c4314;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(180, 80, 26, 0.28);
+  }
+  .site-nav-links a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+  @media (max-width: 720px) {
+    .site-nav { padding: 16px 0; }
+    .site-nav-links { gap: 14px; font-size: .88rem; }
+    .site-nav-links a.site-nav-cta { padding: 7px 14px; }
+  }
 
   /* Floating Logo di atas Slider */
   .floating-logo {

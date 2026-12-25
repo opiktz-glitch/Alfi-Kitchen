@@ -6,16 +6,10 @@ $pageTitle = '404 - Halaman Tidak Ditemukan | Alfi Kitchen';
 $pageDescription = 'Maaf, halaman yang Anda cari tidak dapat ditemukan di Alfi Kitchen.';
 
 include __DIR__ . '/views/header.php';
+include __DIR__ . '/views/navbar.php';
 ?>
 
 <style>
-    header {
-        position: relative !important;
-        top: 0 !important;
-        background: #fff8ef !important;
-        padding-top: 20px !important;
-        padding-bottom: 20px !important;
-    }
     .error-wrapper {
         max-width: 650px;
         margin: 50px auto 90px;
