@@ -454,7 +454,17 @@
       <?php else: ?>
         <div class="home-product-grid">
           <?php foreach ($products as $p): ?>
-            <?php $itemCount = (int) ($p['item_count'] ?? 0); ?>
+            <?php
+              $itemCount = (int) ($p['item_count'] ?? 0);
+              $minPrice = (float) ($p['min_price'] ?? 0);
+              if ($itemCount > 0 && $minPrice > 0) {
+                  $cardSubtitle = $itemCount . ' varian, mulai ' . format_rupiah($minPrice, 0);
+              } elseif ($itemCount > 0) {
+                  $cardSubtitle = $itemCount . ' varian pilihan';
+              } else {
+                  $cardSubtitle = 'Sajian buatan rumahan dari bahan pilihan.';
+              }
+            ?>
             <a href="produk/<?= htmlspecialchars(ensure_product_slug($pdo, $p), ENT_QUOTES, 'UTF-8') ?>" class="home-product-card">
               <div class="home-product-thumb">
                 <?php if (!empty($p['image'])): ?>
@@ -464,7 +474,7 @@
                 <?php endif; ?>
               </div>
               <h3><?= htmlspecialchars($p['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-              <p><?= $itemCount > 0 ? $itemCount . ' varian pilihan buatan rumahan.' : 'Sajian buatan rumahan dari bahan pilihan.' ?></p>
+              <p><?= htmlspecialchars($cardSubtitle, ENT_QUOTES, 'UTF-8') ?></p>
             </a>
           <?php endforeach; ?>
         </div>

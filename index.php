@@ -3,8 +3,8 @@ require_once __DIR__ . '/includes/bootstrap.php';
 $pageTitle = 'Puding, Dessert & Salad Buah Rumahan | Alfi Kitchen';
 $pageDescription = 'Pesan puding, dessert, dan salad buah rumahan dari Alfi Kitchen. Dibuat dari bahan pilihan dan dapat dipesan langsung melalui WhatsApp.';
 
-// Fetch products from database along with variant counts
-$stmt = $pdo->query("SELECT p.*, COUNT(pi.id) AS item_count FROM products p LEFT JOIN product_items pi ON pi.product_id = p.id GROUP BY p.id ORDER BY p.id ASC");
+// Fetch products from database along with variant counts and starting price
+$stmt = $pdo->query("SELECT p.*, COUNT(pi.id) AS item_count, MIN(CASE WHEN pi.price > 0 THEN pi.price END) AS min_price FROM products p LEFT JOIN product_items pi ON pi.product_id = p.id GROUP BY p.id ORDER BY p.id ASC");
 $products = $stmt->fetchAll();
 
 // Fetch hero images
